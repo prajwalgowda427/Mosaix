@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosaix — Logo Concepts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 1050px; overflow: hidden; background: #f7f9f4; font-family: 'DM Sans', 'Segoe UI', sans-serif; color: #10201b; padding: 56px 64px; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #047857; font-weight: 600; }
+  h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -1.5px; margin-top: 8px; }
+  .sub { color: #5f6f67; font-size: 16px; margin-top: 6px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; }
+  .chips { display: flex; gap: 10px; }
+  .chip { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #dde5dc; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #2e4038; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+
+  .hero-card { margin-top: 32px; background: #fff; border: 1px solid #dde5dc; border-radius: 28px; padding: 44px 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(16,32,27,.04), 0 24px 48px -24px rgba(16,32,27,.14); position: relative; overflow: hidden; }
+  .hero-card:before { content:''; position: absolute; right: -80px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(4,120,87,.10), rgba(20,184,166,.05) 55%, transparent 70%); }
+  .hero-left { display: flex; align-items: center; gap: 34px; position: relative; }
+  .mark-xl { width: 156px; height: 156px; border-radius: 38px; background: linear-gradient(135deg,#047857 0%,#34d399 55%,#f59e0b 100%); box-shadow: 0 22px 40px -14px rgba(4,120,87,.45); padding: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tile { border-radius: 11px; background: #fff; }
+  .tile.dim { background: rgba(255,255,255,.62); }
+  .tile.amber { background: #fb7185; }
+  .wordmark { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 122px; letter-spacing: -6px; line-height: 1; }
+  .wordmark span { color: #f43f5e; }
+  .brand-line { font-size: 17px; color: #5f6f67; margin-top: 10px; letter-spacing: .01em; }
+  .hero-right { text-align: right; position: relative; }
+  .hero-right .label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8a9a92; letter-spacing: .12em; text-transform: uppercase; }
+  .hero-right .big { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 26px; margin-top: 8px; letter-spacing: -.5px; }
+  .hero-right p { font-size: 14px; color: #5f6f67; margin-top: 6px; max-width: 330px; margin-left: auto; }
+
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px; }
+  .concept { background: #fff; border: 1px solid #dde5dc; border-radius: 22px; padding: 26px 28px; position: relative; }
+  .concept.chosen { border-color: #047857; box-shadow: 0 0 0 3px rgba(4,120,87,.12); }
+  .num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8a9a92; font-weight: 600; }
+  .badge { position: absolute; top: 22px; right: 22px; background: #e7f5ee; color: #047857; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  .concept-body { display: flex; align-items: center; gap: 22px; margin: 18px 0 16px; height: 96px; }
+  .name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -.2px; }
+  .desc { font-size: 13.5px; color: #5f6f67; line-height: 1.55; margin-top: 4px; }
+
+  /* Concept 2: rising bars */
+  .mark-b { width: 96px; height: 96px; border-radius: 26px; background: #10201b; display: flex; align-items: flex-end; justify-content: center; gap: 8px; padding: 20px 18px; }
+  .bar { border-radius: 7px; width: 16px; }
+  /* Concept 3: prism grid */
+  .mark-c { width: 96px; height: 96px; border-radius: 26px; background: #e7f5ee; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 18px; transform: none; }
+  .mc { border-radius: 6px; background: #047857; }
+  .mc:nth-child(2){ background:#10b981; opacity:.85 } .mc:nth-child(3){ background:#6ee7b7; opacity:.7 }
+  .mc:nth-child(4){ background:#10b981; opacity:.8 } .mc:nth-child(5){ background:#f59e0b; } .mc:nth-child(6){ background:#fcd34d; opacity:.8 }
+  .mc:nth-child(7){ background:#f43f5e; } .mc:nth-child(8){ background:#fb7185; opacity:.85 } .mc:nth-child(9){ background:#047857; opacity:.7 }
+
+  .concept .lock { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -2px; }
+
+  .variants { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 22px; margin-top: 24px; }
+  .vcard { border-radius: 22px; padding: 24px; border: 1px solid #dde5dc; background: #fff; display: flex; flex-direction: column; justify-content: space-between; height: 178px; }
+  .vcard.dark { background: #10201b; border-color: #10201b; color: #fff; }
+  .vcard .cap { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8a9a92; }
+  .vcard.dark .cap { color: #8a9a92; }
+  .vcard .lock-sm { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1.2px; }
+  .row-center { display: flex; align-items: center; gap: 12px; }
+  .mark-s { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg,#047857,#34d399 55%,#f59e0b); padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .mark-s .tile { border-radius: 3.5px; }
+  .mark-s.mono-dark { background: #10201b; }
+  .mark-s.mono-light { background: #fff; border: 2px solid #10201b; }
+  .mark-s.mono-light .tile { background: #10201b; }
+  .mark-s.mono-light .tile.dim { background: rgba(16,32,27,.55); }
+  .mark-s.mono-light .tile.amber { background: #10201b; opacity: .3; }
+  .grad-bar { display: flex; gap: 8px; align-items: center; }
+  .sw { height: 30px; flex: 1; border-radius: 10px; }
+
+  .foot { display: flex; justify-content: space-between; color: #8a9a92; font-size: 12.5px; margin-top: 20px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="eyebrow">Brand Identity · Logo Concepts</div>
+      <h1>Mosaix — logo system</h1>
+      <div class="sub">Tiles that come together into one clear picture. Chosen direction: <b style="color:#047857">02 Rising Bars</b>.</div>
+    </div>
+    <div class="chips">
+      <div class="chip"><span class="dot" style="background:#047857"></span>#047857</div>
+      <div class="chip"><span class="dot" style="background:#f59e0b"></span>#f59e0b</div>
+      <div class="chip"><span class="dot" style="background:#f43f5e"></span>#f43f5e</div>
+      <div class="chip"><span class="dot" style="background:#10201b"></span>#10201b</div>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-left">
+      <div style="width:156px;height:156px;border-radius:42px;background:#10201b;display:flex;align-items:flex-end;justify-content:center;gap:13px;padding:0 26px 32px;flex-shrink:0;box-shadow:0 22px 40px -14px rgba(16,32,27,.45);">
+        <div style="width:26px;height:42px;border-radius:10px;background:#10b981"></div>
+        <div style="width:26px;height:75px;border-radius:10px;background:#f59e0b"></div>
+        <div style="width:26px;height:58px;border-radius:10px;background:#f43f5e"></div>
+      </div>
+      <div>
+        <div class="wordmark">Mosa<span>i</span>x</div>
+        <div class="brand-line">Upload a spreadsheet. Get a dashboard in 60 seconds.</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="label">Primary lockup</div>
+      <div class="big">Horizontal · Light</div>
+      <p>Rising Bars mark on a Pine Ink tile: Emerald → Honey → Coral bars. Wordmark in Sora ExtraBold. Dark mode: white tile, same bars.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="concept">
+      <div class="num">01</div>
+      <div class="concept-body">
+        <div class="mark-s" style="width:72px;height:72px;border-radius:20px;padding:17px;gap:7px;">
+          <div class="tile"></div><div class="tile dim"></div><div class="tile dim"></div><div class="tile amber"></div>
+        </div>
+        <div class="lock">Mosaix</div>
+      </div>
+      <div class="name">Mosaic M <span style="font-weight:500;color:#8a9a92;font-size:13px">· alternate</span></div>
+      <div class="desc">Four rounded tiles in a 2×2 grid. Friendly and distinctive, but less literal about analytics.</div>
+    </div>
+    <div class="concept chosen">
+      <div class="num">02</div><div class="badge">✓ Chosen</div>
+      <div class="concept-body">
+        <div class="mark-b">
+          <div class="bar" style="height:26px;background:#10b981"></div>
+          <div class="bar" style="height:46px;background:#f59e0b"></div>
+          <div class="bar" style="height:36px;background:#f43f5e"></div>
+        </div>
+        <div class="lock">Mosaix</div>
+      </div>
+      <div class="name">Rising Bars</div>
+      <div class="desc">Chart-forward mark on a Pine Ink tile: three rounded bars in Emerald, Honey and Coral. Light mode = pine tile; dark mode = white tile with the same bars.</div>
+    </div>
+    <div class="concept">
+      <div class="num">03</div>
+      <div class="concept-body">
+        <div class="mark-c">
+          <div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div>
+        </div>
+        <div class="lock">Mosaix</div>
+      </div>
+      <div class="name">Prism Grid</div>
+      <div class="desc">A 3×3 mosaic tile grid. Playful and colourful, but busier at favicon size (keep for illustrations).</div>
+    </div>
+  </div>
+
+  <div class="variants">
+    <div class="vcard">
+      <div class="cap">Mark · light mode</div>
+      <div class="row-center">
+        <div class="mark-s" style="display:flex;align-items:flex-end;justify-content:center;gap:3.8px;padding:0 8.1px 9.2px;border-radius:12px;background:#10201b;"><div style="width:7.2px;height:11.9px;border-radius:2.8px;background:#10b981"></div><div style="width:7.2px;height:21.1px;border-radius:2.8px;background:#f59e0b"></div><div style="width:7.2px;height:16.5px;border-radius:2.8px;background:#f43f5e"></div></div>
+        <div class="mark-s" style="display:flex;align-items:flex-end;justify-content:center;gap:2.8px;padding:0 5.9px 6.7px;width:32px;height:32px;border-radius:9px;background:#10201b;"><div style="width:5.2px;height:8.7px;border-radius:2px;background:#10b981"></div><div style="width:5.2px;height:15.3px;border-radius:2px;background:#f59e0b"></div><div style="width:5.2px;height:12px;border-radius:2px;background:#f43f5e"></div></div>
+      </div>
+      <div class="cap" style="letter-spacing:.04em;text-transform:none;">works from 24px favicon</div>
+    </div>
+    <div class="vcard dark">
+      <div class="cap">On dark surfaces</div>
+      <div class="row-center">
+        <div class="mark-s" style="display:flex;align-items:flex-end;justify-content:center;gap:3.8px;padding:0 8.1px 9.2px;border-radius:12px;background:#ffffff;"><div style="width:7.2px;height:11.9px;border-radius:2.8px;background:#059669"></div><div style="width:7.2px;height:21.1px;border-radius:2.8px;background:#d97706"></div><div style="width:7.2px;height:16.5px;border-radius:2.8px;background:#e11d48"></div></div>
+        <div class="lock-sm" style="color:#f7f9f4;">Mosaix</div>
+      </div>
+      <div class="cap" style="letter-spacing:.04em;text-transform:none;">dark sections / footer</div>
+    </div>
+    <div class="vcard">
+      <div class="cap">Monochrome</div>
+      <div class="row-center">
+        <div class="mark-s" style="display:flex;align-items:flex-end;justify-content:center;gap:3.8px;padding:0 8.1px 9.2px;border-radius:12px;background:#fff;border:2px solid #10201b;"><div style="width:7.2px;height:11.9px;border-radius:2.8px;background:#10201b"></div><div style="width:7.2px;height:21.1px;border-radius:2.8px;background:#10201b"></div><div style="width:7.2px;height:16.5px;border-radius:2.8px;background:#10201b"></div></div>
+        <div class="lock-sm" style="color:#10201b;">Mosaix</div>
+      </div>
+      <div class="cap" style="letter-spacing:.04em;text-transform:none;">docs, stamps, print</div>
+    </div>
+    <div class="vcard">
+      <div class="cap">Brand colours</div>
+      <div class="grad-bar"><div class="sw" style="background:#10201b"></div><div class="sw" style="background:#10b981"></div><div class="sw" style="background:#f59e0b"></div><div class="sw" style="background:#f43f5e"></div></div>
+      <div class="cap" style="letter-spacing:.04em;text-transform:none;">#10201b · #10b981 · #f59e0b · #f43f5e</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>mosaix.io · brand v2.0 · Dec 2026</span><span>Sora ExtraBold / DM Sans / IBM Plex Mono</span></div>
+</body>
+</html>

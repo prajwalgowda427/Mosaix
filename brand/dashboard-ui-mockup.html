@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosaix — Dashboard UI Mockup (v2 structure)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 900px; overflow: hidden; background: #eceee7; font-family: 'DM Sans', 'Segoe UI', sans-serif; color: #10201b; padding: 28px; }
+  .browser { width: 100%; height: 100%; background: #f7f9f4; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(16,32,27,.35), 0 0 0 1px rgba(16,32,27,.08); display: flex; flex-direction: column; position: relative; }
+  .chrome { height: 40px; background: #fff; border-bottom: 1px solid #dde5dc; display: flex; align-items: center; padding: 0 16px; gap: 12px; flex-shrink: 0; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .urlbar { margin: 0 auto; width: 480px; height: 26px; background: #f4f6f1; border-radius: 7px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #5f6f67; font-family: 'IBM Plex Mono', monospace; }
+  .urlbar b { color: #10201b; font-weight: 600; }
+  .lock { width: 10px; height: 10px; border: 1.5px solid #8a9a92; border-radius: 3px; }
+
+  .app { flex: 1; display: flex; min-height: 0; }
+
+  /* Icon rail */
+  .rail { width: 66px; background: #fff; border-right: 1px solid #dde5dc; display: flex; flex-direction: column; align-items: center; padding: 16px 0 14px; gap: 8px; flex-shrink: 0; }
+  .rail-mark { width: 38px; height: 38px; border-radius: 11px; background: #10201b; display: flex; align-items: flex-end; justify-content: center; gap: 3.3px; padding: 0 7px 7.9px; margin-bottom: 12px; }
+  .rail-mark i { display: block; width: 6.2px; border-radius: 2.4px; }
+  .ri { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #5f6f67; position: relative; }
+  .ri svg { width: 19px; height: 19px; }
+  .ri.active { background: #e7f5ee; color: #047857; }
+  .ri.active:before { content: ''; position: absolute; left: -13px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: #047857; }
+  .rail-spacer { flex: 1; }
+  .rail-av { width: 34px; height: 34px; border-radius: 50%; background: #10201b; color: #f7f9f4; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+
+  /* Document bar */
+  .docbar { height: 58px; background: #fff; border-bottom: 1px solid #dde5dc; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-shrink: 0; }
+  .file-chip { display: flex; align-items: center; gap: 10px; }
+  .xls { width: 30px; height: 30px; border-radius: 8px; background: #e7f5ee; color: #047857; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; }
+  .file-name { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: -.2px; }
+  .chev { color: #8a9a92; font-size: 11px; }
+  .pill { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.ready { background: #dff5ea; color: #047857; }
+  .pill.ver { background: #eef2ea; color: #5f6f67; }
+  .doc-right { display: flex; align-items: center; gap: 9px; }
+  .search { height: 34px; width: 210px; border: 1px solid #dde5dc; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 12.5px; color: #8a9a92; background: #fbfcfa; }
+  .search kbd { font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: #eef2ea; color: #5f6f67; padding: 2px 5px; border-radius: 5px; }
+  .btn { height: 34px; padding: 0 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', sans-serif; }
+  .btn-ghost { background: #fff; color: #2e4038; border: 1px solid #dde5dc; }
+  .btn-primary { background: #047857; color: #fff; box-shadow: 0 10px 18px -10px rgba(4,120,87,.65); }
+
+  /* Sheet tabs */
+  .tabs { height: 42px; display: flex; align-items: flex-end; padding: 0 20px; gap: 2px; border-bottom: 1px solid #dde5dc; background: #f1f4ed; flex-shrink: 0; }
+  .tab { height: 34px; padding: 0 15px; border-radius: 9px 9px 0 0; font-size: 12.5px; font-weight: 500; color: #5f6f67; display: flex; align-items: center; gap: 7px; }
+  .tab.on { background: #f7f9f4; color: #10201b; font-weight: 600; box-shadow: inset 0 2px 0 #047857, 0 0 0 1px #dde5dc; border-bottom: 1px solid #f7f9f4; margin-bottom: -1px; }
+  .tab.add { color: #8a9a92; font-size: 16px; padding: 0 10px; }
+  .tabs-meta { margin-left: auto; padding-bottom: 9px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8a9a92; }
+
+  /* Insights row */
+  .insights { display: flex; align-items: center; gap: 8px; padding: 11px 20px 0; flex-shrink: 0; }
+  .ins-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #047857; font-weight: 600; margin-right: 2px; display: flex; align-items: center; gap: 5px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #dde5dc; border-radius: 999px; padding: 6px 11px; font-size: 12px; color: #2e4038; white-space: nowrap; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+  .chip b { font-weight: 700; color: #10201b; }
+  .chip.warn { background: #fef6e7; border-color: #fbe3b5; color: #7c4a03; }
+  .chip.right { margin-left: auto; }
+
+  /* Mosaic canvas */
+  .canvas { flex: 1; padding: 13px 20px 58px; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 112px 112px 1fr; gap: 13px; min-height: 0; }
+  .t-foot { margin-top: auto; font-size: 10.5px; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; padding-top: 8px; border-top: 1px solid #f0f4ee; }
+  .t-drivers { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid #eef2ea; }
+  .drv { flex: 1; background: #f7f9f4; border: 1px solid #e6ece4; border-radius: 10px; padding: 7px 9px; }
+  .drv .dk { font-size: 9.5px; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .drv .dv { font-size: 11.5px; font-weight: 700; color: #10201b; font-family: 'IBM Plex Mono', monospace; margin-top: 2px; }
+  .drv .dv em { font-style: normal; color: #047857; font-weight: 600; font-size: 10px; margin-left: 3px; }
+  .tile { background: #fff; border: 1px solid #dde5dc; border-radius: 18px; box-shadow: 0 1px 2px rgba(16,32,27,.04), 0 14px 30px -24px rgba(16,32,27,.22); padding: 15px 17px; position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .t-hero { grid-column: span 4; grid-row: span 2; background: #10201b; border-color: #10201b; color: #f7f9f4; padding: 20px 22px 14px; box-shadow: 0 24px 44px -24px rgba(16,32,27,.6); }
+  .t-k1, .t-k2, .t-k3 { grid-column: span 2; }
+  .t-mix { grid-column: span 2; background: #fef6e7; border-color: #fbe3b5; }
+  .t-trend { grid-column: span 5; grid-row: span 2; }
+  .t-region { grid-column: span 3; grid-row: span 2; }
+  .t-table { grid-column: span 4; }
+
+  .t-k { font-size: 12px; color: #5f6f67; font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
+  .t-k .info { color: #a6b4ac; font-size: 12px; }
+  .t-hero .t-k { color: #9db0a7; }
+  .kpi-v { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 24px; letter-spacing: -1px; margin-top: 8px; color: #10201b; }
+  .kpi-d { font-size: 11.5px; font-weight: 600; color: #047857; margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+  .kpi-d span { color: #8a9a92; font-weight: 500; }
+  .hero-v { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 56px; letter-spacing: -2.5px; line-height: 1; margin-top: 14px; }
+  .hero-d { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: #6ee7b7; }
+  .hero-d .up { background: rgba(52,211,153,.16); color: #6ee7b7; padding: 4px 9px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; }
+  .hero-d span { color: #9db0a7; font-weight: 500; }
+  .hero-chart { margin-top: auto; }
+  .hero-legend { display: flex; gap: 14px; font-size: 10.5px; color: #9db0a7; font-family: 'IBM Plex Mono', monospace; margin-top: 6px; }
+  .hero-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+
+  .t-mix .mix-top { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #a8791b; font-weight: 600; }
+  .mix-body { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .mix-t { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; }
+  .mix-s { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a6a22; margin-top: 2px; }
+
+  .cc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .cc-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: -.2px; }
+  .cc-sub { font-size: 11px; color: #8a9a92; margin-top: 2px; }
+  .legend { display: flex; gap: 13px; font-size: 11px; color: #5f6f67; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+
+  .rbars { margin-top: 12px; display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
+  .rbar { display: flex; align-items: center; gap: 10px; }
+  .rbar .nm { width: 48px; font-size: 11.5px; color: #2e4038; font-weight: 500; }
+  .rbar .track { flex: 1; height: 9px; background: #eef2ea; border-radius: 99px; overflow: hidden; }
+  .rbar .fill { height: 100%; border-radius: 99px; }
+  .rbar .val { width: 54px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600; color: #10201b; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 7px; font-size: 12px; }
+  th { text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; color: #8a9a92; font-weight: 600; padding: 4px 4px 7px; border-bottom: 1px solid #e6ece4; }
+  td { padding: 9px 4px; border-bottom: 1px solid #f0f4ee; color: #2e4038; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #10201b; }
+  .prod { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #10201b; }
+  .prod i { width: 21px; height: 21px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 700; color: #fff; font-style: normal; }
+
+  /* Floating Ask AI bar */
+  .askbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 560px; height: 42px; background: #10201b; color: #f7f9f4; border-radius: 13px; display: flex; align-items: center; gap: 10px; padding: 0 7px 0 15px; box-shadow: 0 20px 40px -14px rgba(16,32,27,.55), 0 0 0 1px rgba(255,255,255,.06); z-index: 5; }
+  .askbar .sp { color: #fbbf24; font-size: 14px; }
+  .askbar .ph { font-size: 12.5px; color: #9db0a7; flex: 1; }
+  .askbar kbd { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; background: rgba(255,255,255,.09); color: #b9c9c1; padding: 3px 6px; border-radius: 5px; }
+  .askbar .go { height: 30px; padding: 0 11px; border-radius: 9px; background: #047857; color: #fff; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+</style>
+</head>
+<body>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div class="urlbar"><span class="lock"></span><b>app.mosaix.io</b>/dashboards/sales-overview</div>
+      <div style="width:56px"></div>
+    </div>
+    <div class="app">
+      <!-- Icon rail -->
+      <div class="rail">
+        <div class="rail-mark"><i style="height:10.3px;background:#10b981"></i><i style="height:18.2px;background:#f59e0b"></i><i style="height:14.3px;background:#f43f5e"></i></div>
+        <div class="ri active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></div>
+        <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></div>
+        <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></div>
+        <div class="rail-spacer"></div>
+        <div class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></div>
+        <div class="rail-av">PS</div>
+      </div>
+
+      <div class="main">
+        <!-- Document bar -->
+        <div class="docbar">
+          <div class="file-chip">
+            <div class="xls">XLS</div>
+            <div class="file-name">sales_2026.xlsx</div>
+            <div class="chev">▾</div>
+            <span class="pill ver">v2 · re-uploaded</span>
+            <span class="pill ready">● Ready</span>
+          </div>
+          <div class="doc-right">
+            <div class="search"><span>Search or ask…</span><kbd>Ctrl K</kbd></div>
+            <div class="btn btn-ghost">↓ Export</div>
+            <div class="btn btn-primary">↗ Share</div>
+          </div>
+        </div>
+
+        <!-- Sheet tabs -->
+        <div class="tabs">
+          <div class="tab on">Overview</div>
+          <div class="tab">Regions</div>
+          <div class="tab">Products</div>
+          <div class="tab">By month</div>
+          <div class="tab add">+</div>
+          <div class="tabs-meta">11,200 rows · cleaned 24 Dec 2026 · 2 data notes</div>
+        </div>
+
+        <!-- Insight chips -->
+        <div class="insights">
+          <div class="ins-label">✦ AI insights</div>
+          <div class="chip"><i style="background:#10b981"></i><b>Revenue up 12.4%</b> vs prev period</div>
+          <div class="chip"><i style="background:#f59e0b"></i>North leads growth, <b>+18% MoM</b></div>
+          <div class="chip"><i style="background:#f43f5e"></i>USB-C Dock margin <b>−4%</b> — review pricing</div>
+          <div class="chip warn right">Data notes · 2</div>
+        </div>
+
+        <!-- Mosaic bento canvas -->
+        <div class="canvas">
+          <!-- Hero tile -->
+          <div class="tile t-hero">
+            <div class="t-k">Total Revenue <span class="info">ⓘ</span></div>
+            <div class="hero-v">₹4.61 Cr</div>
+            <div class="hero-d"><span class="up">▲ 12.4%</span><span>vs prev period</span></div>
+            <div class="hero-chart">
+              <svg width="100%" height="96" viewBox="0 0 440 96" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,.08)" stroke-width="1"><line x1="0" y1="18" x2="440" y2="18"/><line x1="0" y1="48" x2="440" y2="48"/><line x1="0" y1="78" x2="440" y2="78"/></g>
+                <path d="M0 82 C28 76 48 66 74 68 C100 70 122 58 148 54 C174 50 196 56 222 46 C248 36 270 34 296 28 C322 22 344 26 370 18 C396 10 418 8 440 5 L440 92 L0 92 Z" fill="url(#hg)"/>
+                <path d="M0 82 C28 76 48 66 74 68 C100 70 122 58 148 54 C174 50 196 56 222 46 C248 36 270 34 296 28 C322 22 344 26 370 18 C396 10 418 8 440 5" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M0 88 C28 84 48 80 74 80 C100 80 122 74 148 72 C174 70 196 72 222 66 C248 60 270 58 296 52 C322 46 344 46 370 40 C396 34 418 30 440 26" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+                <circle cx="440" cy="5" r="4.5" fill="#34d399" stroke="#10201b" stroke-width="2.5"/>
+              </svg>
+              <div class="hero-legend"><span><i style="background:#34d399"></i>Revenue</span><span><i style="background:#fbbf24"></i>Profit</span><span style="margin-left:auto">Jan → Nov 2026</span></div>
+            </div>
+          </div>
+
+          <!-- Small KPIs -->
+          <div class="tile t-k1">
+            <div class="t-k">Total Profit <span class="info">ⓘ</span></div>
+            <div class="kpi-v">₹1.18 Cr</div>
+            <div class="kpi-d" style="color:#b45309">▲ 8.1% <span>vs prev</span></div>
+          </div>
+          <div class="tile t-k2">
+            <div class="t-k">Units Sold <span class="info">ⓘ</span></div>
+            <div class="kpi-v">48,320</div>
+            <div class="kpi-d">▲ 5.6% <span>vs prev</span></div>
+          </div>
+          <div class="tile t-k3">
+            <div class="t-k">Avg Order Value <span class="info">ⓘ</span></div>
+            <div class="kpi-v">₹9,540</div>
+            <div class="kpi-d" style="color:#047857">▲ 3.2% <span>vs prev</span></div>
+          </div>
+          <div class="tile t-mix">
+            <div class="mix-top">Top category</div>
+            <div class="mix-body">
+              <svg width="50" height="50" viewBox="0 0 50 50">
+                <circle cx="25" cy="25" r="18" fill="none" stroke="#fbe3b5" stroke-width="8"/>
+                <circle cx="25" cy="25" r="18" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="47.5 113.1" transform="rotate(-90 25 25)"/>
+              </svg>
+              <div>
+                <div class="mix-t">Electronics</div>
+                <div class="mix-s">42% · ₹1.94 Cr</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trend tile -->
+          <div class="tile t-trend">
+            <div class="cc-head">
+              <div><div class="cc-title">Monthly Revenue Trend</div><div class="cc-sub">Sum of revenue by order month · ₹ lakh</div></div>
+              <div style="display:flex;align-items:center;gap:14px;"><div class="legend"><span><i style="background:#047857"></i>Revenue</span><span><i style="background:#f59e0b"></i>Profit</span></div><span style="color:#8a9a92;font-size:16px;line-height:1;">⋯</span></div>
+            </div>
+            <svg width="100%" height="176" viewBox="0 0 600 176" style="margin-top:6px">
+              <defs><linearGradient id="ta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#047857" stop-opacity=".18"/><stop offset="1" stop-color="#047857" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="#dde5dc" stroke-width="1"><line x1="40" y1="16" x2="590" y2="16"/><line x1="40" y1="48" x2="590" y2="48"/><line x1="40" y1="80" x2="590" y2="80"/><line x1="40" y1="112" x2="590" y2="112"/><line x1="40" y1="144" x2="590" y2="144"/></g>
+              <g font-size="9.5" fill="#8a9a92" font-family="'IBM Plex Mono',monospace">
+                <text x="2" y="20">60L</text><text x="2" y="52">45L</text><text x="2" y="84">30L</text><text x="2" y="116">15L</text><text x="16" y="148">0</text>
+              </g>
+              <path d="M40 128 C66 122 88 112 114 114 C140 116 162 102 188 100 C214 98 236 90 262 82 C288 74 310 80 336 70 C362 60 384 60 410 50 C436 40 458 46 484 38 C510 30 532 28 558 24 C574 22 582 22 590 20 L590 144 L40 144 Z" fill="url(#ta)"/>
+              <path d="M40 128 C66 122 88 112 114 114 C140 116 162 102 188 100 C214 98 236 90 262 82 C288 74 310 80 336 70 C362 60 384 60 410 50 C436 40 458 46 484 38 C510 30 532 28 558 24 C574 22 582 22 590 20" fill="none" stroke="#047857" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M40 136 C66 132 88 128 114 130 C140 132 162 124 188 122 C214 120 236 114 262 110 C288 106 310 104 336 98 C362 92 384 94 410 86 C436 78 458 82 484 74 C510 66 532 62 558 56 C574 52 582 50 590 48" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+              <g font-size="9.5" fill="#8a9a92" font-family="'IBM Plex Mono',monospace" text-anchor="middle">
+                <text x="55" y="164">Jan</text><text x="107" y="164">Feb</text><text x="159" y="164">Mar</text><text x="211" y="164">Apr</text><text x="263" y="164">May</text><text x="315" y="164">Jun</text><text x="367" y="164">Jul</text><text x="419" y="164">Aug</text><text x="471" y="164">Sep</text><text x="523" y="164">Oct</text><text x="575" y="164">Nov</text>
+              </g>
+              <circle cx="590" cy="20" r="4.5" fill="#047857" stroke="#fff" stroke-width="2.2"/>
+              <g transform="translate(526 4)"><rect width="62" height="22" rx="7" fill="#10201b"/><text x="31" y="15" font-size="10" fill="#fff" font-family="'IBM Plex Mono',monospace" text-anchor="middle" font-weight="600">₹59.2L</text></g>
+            </svg>
+            <div class="t-drivers">
+              <div class="drv"><div class="dk">Best month</div><div class="dv">Nov · ₹59.2L</div></div>
+              <div class="drv"><div class="dk">Fastest growth</div><div class="dv">Oct → Nov <em>+14%</em></div></div>
+              <div class="drv"><div class="dk">Profit margin</div><div class="dv">25.6% <em>+0.8 pts</em></div></div>
+            </div>
+          </div>
+
+          <!-- Region tile (horizontal bars) -->
+          <div class="tile t-region">
+            <div class="cc-head"><div><div class="cc-title">Revenue by Region</div><div class="cc-sub">Top 5 · sum of revenue</div></div><span style="color:#8a9a92;font-size:16px;line-height:1;">⋯</span></div>
+            <div class="rbars">
+              <div class="rbar"><span class="nm">North</span><div class="track"><div class="fill" style="width:100%;background:#047857"></div></div><span class="val">₹1.42Cr</span></div>
+              <div class="rbar"><span class="nm">South</span><div class="track"><div class="fill" style="width:76%;background:#f59e0b"></div></div><span class="val">₹1.08Cr</span></div>
+              <div class="rbar"><span class="nm">West</span><div class="track"><div class="fill" style="width:60%;background:#f43f5e"></div></div><span class="val">₹84.6L</span></div>
+              <div class="rbar"><span class="nm">East</span><div class="track"><div class="fill" style="width:42%;background:#0ea5e9"></div></div><span class="val">₹59.3L</span></div>
+              <div class="rbar"><span class="nm">Central</span><div class="track"><div class="fill" style="width:29%;background:#8b5cf6"></div></div><span class="val">₹41.2L</span></div>
+            </div>
+          </div>
+
+          <!-- Top products table -->
+          <div class="tile t-table">
+            <div class="cc-head"><div><div class="cc-title">Top Products</div><div class="cc-sub">By revenue · top 4</div></div><span style="color:#8a9a92;font-size:16px;line-height:1;">⋯</span></div>
+            <table>
+              <tr><th>Product</th><th class="num">Revenue</th><th class="num">Margin</th></tr>
+              <tr><td><div class="prod"><i style="background:#047857">WM</i>Wireless Mouse</div></td><td class="num">₹41.2L</td><td class="num" style="color:#047857">34%</td></tr>
+              <tr><td><div class="prod"><i style="background:#f59e0b">KB</i>Mech Keyboard</div></td><td class="num">₹36.8L</td><td class="num" style="color:#047857">29%</td></tr>
+              <tr><td><div class="prod"><i style="background:#f43f5e">HP</i>Studio Headphones</div></td><td class="num">₹29.4L</td><td class="num" style="color:#047857">31%</td></tr>
+              <tr><td><div class="prod"><i style="background:#0ea5e9">MN</i>27" Monitor</div></td><td class="num">₹24.9L</td><td class="num" style="color:#047857">22%</td></tr>
+            </table>
+            <div class="t-foot">Top 4 of 28 products · sorted by revenue · margin from clean data</div>
+          </div>
+        </div>
+
+        <!-- Floating Ask AI command bar -->
+        <div class="askbar">
+          <span class="sp">✦</span>
+          <span class="ph">Ask AI to tweak this dashboard — “show profit by month by region”</span>
+          <kbd>Ctrl K</kbd>
+          <span class="go">Ask ↵</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

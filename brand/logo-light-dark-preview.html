@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosaix — Logo Light & Dark</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 860px; overflow: hidden; font-family: 'DM Sans','Segoe UI',sans-serif; background: #f7f9f4; }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .pane { padding: 44px 56px; display: flex; flex-direction: column; position: relative; }
+  .pane.light { background: #f7f9f4; color: #10201b; }
+  .pane.dark { background: #10201b; color: #f7f9f4; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #047857; }
+  .dark .eyebrow { color: #6ee7b7; }
+  .h { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; margin-top: 6px; }
+  .sub { font-size: 13.5px; color: #5f6f67; margin-top: 6px; }
+  .dark .sub { color: #8a9a92; }
+  .hero { display: flex; align-items: center; gap: 26px; margin-top: 46px; }
+  .mark { width: 150px; height: 150px; border-radius: 40px; display: flex; align-items: flex-end; justify-content: center; gap: 13px; padding: 0 25px 31px; flex-shrink: 0; }
+  .mark.l { background: #10201b; }
+  .mark.d { background: #FFFFFF; }
+  .bar { width: 25px; border-radius: 9.5px; }
+  .wm { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 110px; letter-spacing: -5.5px; line-height: 1; }
+  .light .wm { color: #10201b; } .dark .wm { color: #f7f9f4; }
+  .size-row { display: flex; align-items: flex-end; gap: 22px; margin-top: 52px; }
+  .size { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .size .cap { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8a9a92; letter-spacing: .06em; }
+  .m { border-radius: 27%; display: flex; align-items: flex-end; justify-content: center; }
+  .m.l { background: #10201b; } .m.d { background: #FFFFFF; }
+  .cards { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { border-radius: 18px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
+  .light .card { background: #fff; border: 1px solid #dde5dc; box-shadow: 0 14px 30px -22px rgba(16,32,27,.25); }
+  .dark .card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); }
+  .card .t1 { font-weight: 600; font-size: 13.5px; font-family: 'Sora', sans-serif; }
+  .card .t2 { font-size: 12px; color: #5f6f67; margin-top: 2px; line-height: 1.45; }
+  .dark .card .t2 { color: #8a9a92; }
+  .foot { position: absolute; left: 56px; bottom: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a9a92; }
+  .dark .foot { color: #5f6f67; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pane light">
+    <div class="eyebrow">Light mode</div>
+    <div class="h">Rising Bars — on light surfaces</div>
+    <div class="sub">Pine Ink tile · Emerald #10b981 · Honey #f59e0b · Coral #f43f5e · wordmark #10201b</div>
+    <div class="hero">
+      <div class="mark l">
+        <div class="bar" style="height:41px;background:#10b981"></div>
+        <div class="bar" style="height:72px;background:#f59e0b"></div>
+        <div class="bar" style="height:56px;background:#f43f5e"></div>
+      </div>
+      <div class="wm">Mosaix</div>
+    </div>
+    <div class="size-row">
+      <div class="size"><div class="m l" style="width:72px;height:72px;gap:6px;padding:0 12px 15px"><div class="bar" style="width:12px;height:20px;border-radius:4.5px;background:#10b981"></div><div class="bar" style="width:12px;height:34px;border-radius:4.5px;background:#f59e0b"></div><div class="bar" style="width:12px;height:27px;border-radius:4.5px;background:#f43f5e"></div></div><div class="cap">72</div></div>
+      <div class="size"><div class="m l" style="width:48px;height:48px;gap:4px;padding:0 8px 10px"><div class="bar" style="width:8px;height:13px;border-radius:3px;background:#10b981"></div><div class="bar" style="width:8px;height:23px;border-radius:3px;background:#f59e0b"></div><div class="bar" style="width:8px;height:18px;border-radius:3px;background:#f43f5e"></div></div><div class="cap">48</div></div>
+      <div class="size"><div class="m l" style="width:32px;height:32px;gap:3px;padding:0 5.5px 6.5px"><div class="bar" style="width:5.3px;height:9px;border-radius:2px;background:#10b981"></div><div class="bar" style="width:5.3px;height:15.5px;border-radius:2px;background:#f59e0b"></div><div class="bar" style="width:5.3px;height:12px;border-radius:2px;background:#f43f5e"></div></div><div class="cap">32 · favicon</div></div>
+      <div class="size"><div class="m l" style="width:20px;height:20px;gap:2px;padding:0 3.5px 4px"><div class="bar" style="width:3.4px;height:5.5px;border-radius:1.5px;background:#10b981"></div><div class="bar" style="width:3.4px;height:9.5px;border-radius:1.5px;background:#f59e0b"></div><div class="bar" style="width:3.4px;height:7.5px;border-radius:1.5px;background:#f43f5e"></div></div><div class="cap">20 · min</div></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="m l" style="width:40px;height:40px;gap:3.5px;padding:0 6.5px 8px"><div class="bar" style="width:6.5px;height:11px;border-radius:2.5px;background:#10b981"></div><div class="bar" style="width:6.5px;height:19px;border-radius:2.5px;background:#f59e0b"></div><div class="bar" style="width:6.5px;height:15px;border-radius:2.5px;background:#f43f5e"></div></div><div><div class="t1">Light surfaces: nav, marketing, docs</div><div class="t2">Use `logo-light.svg` / `logo-mark-light.svg`.</div></div></div>
+      <div class="card"><div><div class="t1">Tile radius = 27% of size</div><div class="t2">Bars bottom-aligned; gap ≈ 0.42 × bar width; bar rx ≈ 0.36 × bar width.</div></div></div>
+    </div>
+    <div class="foot">mosaix brand · logo v2 (Rising Bars) · light mode</div>
+  </div>
+
+  <div class="pane dark">
+    <div class="eyebrow">Dark mode</div>
+    <div class="h">Rising Bars — on dark surfaces</div>
+    <div class="sub">White tile #FFFFFF · same bar colours · wordmark #f7f9f4</div>
+    <div class="hero">
+      <div class="mark d">
+        <div class="bar" style="height:41px;background:#10b981"></div>
+        <div class="bar" style="height:72px;background:#f59e0b"></div>
+        <div class="bar" style="height:56px;background:#f43f5e"></div>
+      </div>
+      <div class="wm">Mosaix</div>
+    </div>
+    <div class="size-row">
+      <div class="size"><div class="m d" style="width:72px;height:72px;gap:6px;padding:0 12px 15px"><div class="bar" style="width:12px;height:20px;border-radius:4.5px;background:#10b981"></div><div class="bar" style="width:12px;height:34px;border-radius:4.5px;background:#f59e0b"></div><div class="bar" style="width:12px;height:27px;border-radius:4.5px;background:#f43f5e"></div></div><div class="cap">72</div></div>
+      <div class="size"><div class="m d" style="width:48px;height:48px;gap:4px;padding:0 8px 10px"><div class="bar" style="width:8px;height:13px;border-radius:3px;background:#10b981"></div><div class="bar" style="width:8px;height:23px;border-radius:3px;background:#f59e0b"></div><div class="bar" style="width:8px;height:18px;border-radius:3px;background:#f43f5e"></div></div><div class="cap">48</div></div>
+      <div class="size"><div class="m d" style="width:32px;height:32px;gap:3px;padding:0 5.5px 6.5px"><div class="bar" style="width:5.3px;height:9px;border-radius:2px;background:#10b981"></div><div class="bar" style="width:5.3px;height:15.5px;border-radius:2px;background:#f59e0b"></div><div class="bar" style="width:5.3px;height:12px;border-radius:2px;background:#f43f5e"></div></div><div class="cap">32 · favicon</div></div>
+      <div class="size"><div class="m d" style="width:20px;height:20px;gap:2px;padding:0 3.5px 4px"><div class="bar" style="width:3.4px;height:5.5px;border-radius:1.5px;background:#10b981"></div><div class="bar" style="width:3.4px;height:9.5px;border-radius:1.5px;background:#f59e0b"></div><div class="bar" style="width:3.4px;height:7.5px;border-radius:1.5px;background:#f43f5e"></div></div><div class="cap">20 · min</div></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="m d" style="width:40px;height:40px;gap:3.5px;padding:0 6.5px 8px"><div class="bar" style="width:6.5px;height:11px;border-radius:2.5px;background:#10b981"></div><div class="bar" style="width:6.5px;height:19px;border-radius:2.5px;background:#f59e0b"></div><div class="bar" style="width:6.5px;height:15px;border-radius:2.5px;background:#f43f5e"></div></div><div><div class="t1">Dark surfaces: app sidebar, footer, dark hero</div><div class="t2">Use `logo-dark.svg` / `logo-mark-dark.svg`.</div></div></div>
+      <div class="card"><div><div class="t1">Why not just invert colours?</div><div class="t2">A dark pine tile on dark surfaces disappears. The white tile keeps the bars legible without changing brand colours.</div></div></div>
+    </div>
+    <div class="foot">mosaix brand · logo v2 (Rising Bars) · dark mode</div>
+  </div>
+</div>
+</body>
+</html>

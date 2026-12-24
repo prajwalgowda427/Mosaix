@@ -50,6 +50,7 @@ Mosaix is a file-first AI dashboard builder: upload a CSV or Excel file and get 
 apps/web/          # Next.js app (UI + API + share pages)
 services/worker/   # Python ingestion, profiling, query engine, AI planner
 packages/shared/   # Shared JSON schemas / types
+brand/             # Logo SVGs, brand guide, PNG mockups (see brand/BRAND.md)
 docs/              # Research & planning docs
 ```
 
@@ -66,3 +67,5 @@ docs/              # Research & planning docs
 ## Naming / branding
 
 Product name: **Mosaix**. Domain candidates checked (RDAP, Dec 2026): `mosaix.io`, `mosaix.co`, `trymosaix.com`, `usemosaix.com` appeared available; `mosaix.com`, `.ai`, `.in`, `.app` registered. Verify at a registrar and run a trademark search before buying branding.
+
+Brand v2.0 **"Evergreen"** (Dec 2026) — logo **Rising Bars** (pine tile with emerald / honey / coral bars; white tile in dark mode), palette Pine Ink `#10201B`, Evergreen `#047857`, Emerald `#10B981`, Honey `#F59E0B`, Coral `#F43F5E`, Paper `#F7F9F4`; fonts Sora / DM Sans / IBM Plex Mono. Chosen to be visually and structurally distinct from the local ApexFlow project (indigo/cyan theme + classic sidebar SaaS layout). Full guide, logo files and UI mockups: [`brand/BRAND.md`](brand/BRAND.md).

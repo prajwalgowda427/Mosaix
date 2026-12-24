@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosaix — Website Mockup (v2 structure)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 1100px; overflow: hidden; background: #eceee7; font-family: 'DM Sans', 'Segoe UI', sans-serif; color: #10201b; padding: 34px; }
+  .browser { width: 100%; height: 100%; background: #f7f9f4; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(16,32,27,.35), 0 0 0 1px rgba(16,32,27,.08); display: flex; flex-direction: column; position: relative; }
+  .chrome { height: 46px; background: #fff; border-bottom: 1px solid #dde5dc; display: flex; align-items: center; padding: 0 18px; gap: 14px; flex-shrink: 0; }
+  .dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .urlbar { margin: 0 auto; width: 420px; height: 28px; background: #eef2ea; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: #5f6f67; font-family: 'IBM Plex Mono', monospace; }
+  .urlbar b { color: #10201b; font-weight: 600; }
+  .lock { width: 11px; height: 11px; border: 1.5px solid #8a9a92; border-radius: 3px; }
+
+  .page { flex: 1; position: relative; overflow: hidden; background:
+      radial-gradient(900px 360px at 50% -4%, rgba(4,120,87,.10), transparent 65%),
+      radial-gradient(520px 300px at 96% 88%, rgba(245,158,11,.08), transparent 65%),
+      radial-gradient(520px 300px at 3% 82%, rgba(244,63,94,.06), transparent 65%),
+      #f7f9f4; }
+  .page:before { content:''; position:absolute; inset:0; background-image: radial-gradient(rgba(16,32,27,.10) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 46%, transparent 88%); }
+
+  /* Top bar — minimal, no nav menu */
+  .top { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 52px; position: relative; z-index: 3; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .mark { width: 38px; height: 38px; border-radius: 10px; background: #10201b; display: flex; align-items: flex-end; justify-content: center; gap: 3.3px; padding: 0 7px 7.9px; box-shadow: 0 8px 16px -8px rgba(16,32,27,.55); }
+  .mark i { display: block; width: 6.2px; border-radius: 2.4px; }
+  .wm { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -1px; }
+  .top-mid { display: flex; gap: 6px; background: rgba(255,255,255,.7); border: 1px solid #dde5dc; border-radius: 999px; padding: 4px; font-size: 13.5px; font-weight: 600; color: #4a5a52; backdrop-filter: blur(6px); }
+  .top-mid span { padding: 7px 15px; border-radius: 999px; }
+  .top-mid span.on { background: #10201b; color: #f7f9f4; }
+  .top-right { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; color: #4a5a52; }
+  .top-right .cta { background: #047857; color: #fff; padding: 10px 18px; border-radius: 11px; box-shadow: 0 12px 22px -10px rgba(4,120,87,.7); }
+
+  /* Centered hero */
+  .hero { text-align: center; padding: 26px 40px 0; position: relative; z-index: 2; }
+  .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #047857; font-weight: 600; }
+  h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 68px; line-height: 1.02; letter-spacing: -3.4px; margin-top: 14px; }
+  h1 .line2 { display: inline-block; position: relative; }
+  h1 .line2 svg { position: absolute; left: 2px; right: 0; bottom: -14px; width: 100%; height: 16px; }
+  .hero p { font-size: 17.5px; line-height: 1.55; color: #5f6f67; margin: 22px auto 0; max-width: 760px; }
+  .hero p b { color: #2e4038; font-weight: 600; }
+
+  /* Drop zone is the CTA */
+  .dropzone { margin: 26px auto 0; width: 640px; height: 66px; background: #fff; border: 1.5px solid #dde5dc; border-radius: 18px; display: flex; align-items: center; gap: 12px; padding: 0 9px 0 20px; box-shadow: 0 24px 50px -26px rgba(16,32,27,.35), 0 2px 4px rgba(16,32,27,.04); text-align: left; }
+  .dz-ic { width: 38px; height: 38px; border-radius: 11px; background: #e7f5ee; color: #047857; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1.5px dashed #6ee7b7; }
+  .dz-tx { flex: 1; }
+  .dz-t1 { font-size: 14.5px; font-weight: 600; color: #10201b; }
+  .dz-t1 span { color: #8a9a92; font-weight: 500; }
+  .dz-t2 { font-size: 11.5px; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; margin-top: 2px; }
+  .dz-btn { height: 48px; padding: 0 20px; border-radius: 13px; background: #047857; color: #fff; font-weight: 600; font-size: 14.5px; display: flex; align-items: center; gap: 8px; box-shadow: 0 16px 28px -14px rgba(4,120,87,.75); white-space: nowrap; }
+  .micro { margin-top: 13px; font-size: 12.5px; color: #8a9a92; display: flex; justify-content: center; gap: 18px; }
+  .micro b { color: #4a5a52; font-weight: 600; }
+
+  /* Before -> After stage */
+  .stage { position: relative; z-index: 2; margin: 28px 52px 0; height: 372px; display: grid; grid-template-columns: 1fr 92px 1.12fr; align-items: stretch; }
+
+  .sheet { background: #fff; border: 1px solid #dde5dc; border-radius: 20px; box-shadow: 0 34px 60px -34px rgba(16,32,27,.32), 0 2px 5px rgba(16,32,27,.04); overflow: hidden; display: flex; flex-direction: column; transform: rotate(-1.1deg); }
+  .sheet-top { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #dde5dc; background: #fbfcfa; flex-shrink: 0; }
+  .xl { width: 26px; height: 26px; border-radius: 7px; background: #e7f5ee; color: #047857; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .sheet-name { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; }
+  .raw-pill { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; color: #a8791b; background: #fef6e7; border: 1px solid #fbe3b5; padding: 3px 8px; border-radius: 999px; }
+  .grid { flex: 1; display: grid; grid-template-columns: 38px 1.15fr 1fr .8fr .9fr; grid-auto-rows: 27px; font-size: 11px; }
+  .grid > div { border-right: 1px solid #eef2ea; border-bottom: 1px solid #eef2ea; display: flex; align-items: center; padding: 0 9px; white-space: nowrap; overflow: hidden; }
+  .grid .col-letter { background: #f4f7f1; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; justify-content: center; padding: 0; }
+  .grid .row-num { background: #f4f7f1; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; font-size: 9px; justify-content: center; padding: 0; }
+  .grid .hd { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: #5f6f67; font-weight: 600; background: #fbfcfa; }
+  .grid .dirty { background: #fff8ec; color: #7c4a03; box-shadow: inset 0 0 0 1px #fbe3b5; }
+  .grid .ok { background: #effaf3; color: #065f46; box-shadow: inset 0 0 0 1px #b7ebc9; }
+  .grid .num { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+  .grid .muted { color: #a6b4ac; }
+  .notes { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #fbfcfa; border-top: 1px solid #dde5dc; font-size: 11px; color: #5f6f67; flex-shrink: 0; }
+  .notes .dot { width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; display: block; }
+  .notes .dot.g { background: #10b981; }
+  .notes b { color: #2e4038; font-weight: 600; }
+
+  /* Transformation rail */
+  .rail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; }
+  .rail .spark { font-size: 18px; color: #f59e0b; }
+  .rail .bar { width: 100%; height: 2px; background: repeating-linear-gradient(90deg, #b9c9c1 0 6px, transparent 6px 11px); position: relative; }
+  .rail .bar:after { content: ''; position: absolute; right: -2px; top: -4px; border-left: 7px solid #047857; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .rail .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: #047857; font-weight: 600; }
+  .rail .sec { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #8a9a92; }
+
+  .mosaic { background: #10201b; border-radius: 20px; box-shadow: 0 34px 60px -30px rgba(16,32,27,.6), 0 2px 5px rgba(16,32,27,.06); padding: 16px; display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: 1fr 1.08fr; gap: 11px; transform: rotate(.9deg); position: relative; }
+  .mt { background: #fff; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .mt.hero { background: linear-gradient(160deg, #16352c, #0c1a16); border: 1px solid rgba(255,255,255,.08); color: #f7f9f4; grid-row: span 2; padding: 15px 16px; overflow: hidden; }
+  .mt .k { font-size: 11px; color: #5f6f67; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+  .mt.hero .k { color: #9db0a7; }
+  .mt .v { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 23px; letter-spacing: -1px; margin-top: 5px; }
+  .mt.hero .v { font-size: 38px; letter-spacing: -2px; margin-top: 12px; }
+  .delta { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #047857; margin-top: 3px; }
+  .mt.hero .delta { margin-top: 9px; }
+  .delta i { font-style: normal; background: rgba(52,211,153,.16); color: #6ee7b7; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; padding: 3px 8px; border-radius: 999px; }
+  .mt .meta { font-size: 10px; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; margin-top: 3px; }
+  .mt.hero .meta { color: #9db0a7; }
+  .hchart { margin-top: auto; }
+  .mlabel { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #8a9a92; font-weight: 600; }
+  .legend { display: flex; gap: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #9db0a7; margin-top: 5px; }
+  .legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }
+  .cbars { display: flex; align-items: flex-end; gap: 8px; flex: 1; margin-top: 8px; padding-bottom: 2px; }
+  .cbars i { flex: 1; border-radius: 4px 4px 2px 2px; display: block; }
+  .cbars-l { display: flex; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; color: #8a9a92; text-align: center; margin-top: 3px; }
+  .cbars-l span { flex: 1; }
+  .ring-row { display: flex; align-items: center; gap: 12px; flex: 1; margin-top: 6px; }
+  .ring-tx .n { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 12.5px; }
+  .ring-tx .s { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #5f6f67; margin-top: 2px; }
+  .ring-tx .c { display: flex; flex-direction: column; gap: 4px; margin-top: 7px; font-size: 9.5px; color: #5f6f67; }
+  .ring-tx .c span { display: flex; align-items: center; gap: 5px; }
+  .ring-tx .c i { width: 6px; height: 6px; border-radius: 2px; display: inline-block; }
+  .clean-badge { position: absolute; right: 26px; top: 52px; background: #f59e0b; color: #10201b; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 999px; box-shadow: 0 10px 20px -10px rgba(16,32,27,.5); transform: rotate(3deg); z-index: 3; }
+  .clean-badge:before { content: '✓ '; }
+
+  /* Bottom step strip (replaces feature card grid) */
+  .steps { position: absolute; left: 52px; right: 52px; bottom: 30px; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 0; }
+  .step { display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+  .step .no { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #cfdad1; background: #fff; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: #047857; flex-shrink: 0; }
+  .step .t { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 13px; }
+  .step .d { font-size: 11.5px; color: #5f6f67; margin-top: 1px; }
+  .sep { width: 56px; height: 1px; background: repeating-linear-gradient(90deg, #b9c9c1 0 4px, transparent 4px 8px); flex-shrink: 0; }
+  .footline { position: absolute; left: 52px; bottom: 10px; font-size: 10.5px; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; letter-spacing: .02em; z-index: 2; }
+  .foot-right { position: absolute; right: 52px; bottom: 10px; font-size: 10.5px; color: #8a9a92; font-family: 'IBM Plex Mono', monospace; z-index: 2; }
+</style>
+</head>
+<body>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+      <div class="urlbar"><span class="lock"></span><b>mosaix.io</b></div>
+      <div style="width:60px"></div>
+    </div>
+    <div class="page">
+      <div class="top">
+        <div class="brand">
+          <div class="mark"><i style="height:10.3px;background:#10b981"></i><i style="height:18.2px;background:#f59e0b"></i><i style="height:14.3px;background:#f43f5e"></i></div>
+          <div class="wm">Mosaix</div>
+        </div>
+        <div class="top-mid"><span class="on">Product</span><span>Templates</span><span>Pricing</span><span>Changelog</span></div>
+        <div class="top-right"><span>Sign in</span><span class="cta">Open Mosaix ↗</span></div>
+      </div>
+
+      <div class="hero">
+        <div class="kicker">Spreadsheet in, dashboard out</div>
+        <h1>Drop your data.<br><span class="line2">See the mosaic.
+          <svg viewBox="0 0 420 16" preserveAspectRatio="none"><path d="M4 10 C 70 3, 130 14, 200 8 S 330 3, 416 9" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>
+        </span></h1>
+        <p>Upload a CSV or Excel file. Mosaix reads the columns, picks the charts and hands you a <b>clean, editable dashboard</b> — ready to share in 60 seconds.</p>
+
+        <div class="dropzone">
+          <div class="dz-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+          </div>
+          <div class="dz-tx">
+            <div class="dz-t1">Drop <b>sales_2026.xlsx</b> here <span>— or paste a link</span></div>
+            <div class="dz-t2">.csv · .xlsx · .xls · up to 50 MB · stays private</div>
+          </div>
+          <div class="dz-btn">Build my dashboard →</div>
+        </div>
+        <div class="micro"><span><b>No setup</b> or modeling</span><span><b>No SQL</b> needed</span><span><b>Free</b> while in beta</span></div>
+      </div>
+
+      <div class="stage">
+        <!-- BEFORE: messy spreadsheet -->
+        <div class="sheet">
+          <div class="sheet-top">
+            <div class="xl">XLS</div>
+            <div class="sheet-name">sales_2026.xlsx</div>
+            <div class="raw-pill">RAW · 4 issues found</div>
+          </div>
+          <div class="grid">
+            <div class="col-letter"></div><div class="col-letter">A</div><div class="col-letter">B</div><div class="col-letter">C</div><div class="col-letter">D</div>
+            <div class="row-num">1</div><div class="hd">region</div><div class="hd">product</div><div class="hd">month</div><div class="hd">revenue</div>
+
+            <div class="row-num">2</div><div class="ok">North</div><div>Wireless Mouse</div><div>2026-01</div><div class="num">384000</div>
+            <div class="row-num">3</div><div class="dirty">north </div><div>Mech Keyboard</div><div>Jan-26</div><div class="num">312500</div>
+            <div class="row-num">4</div><div class="ok">South</div><div>Studio Headphones</div><div class="dirty">2026-01</div><div class="dirty">₹ 2,94,000</div>
+            <div class="row-num">5</div><div class="dirty"></div><div>27&quot; Monitor</div><div>2026-02</div><div class="num">249000</div>
+            <div class="row-num">6</div><div class="dirty">SOUTH</div><div>Wireless Mouse</div><div>Feb-26</div><div class="num">301200</div>
+            <div class="row-num">7</div><div class="ok">West</div><div>Mech Keyboard</div><div>2026-02</div><div class="num">276800</div>
+            <div class="row-num">8</div><div class="dirty">NORTH</div><div>Mech Keyboard</div><div class="dirty">26/02/2026</div><div class="num">298400</div>
+            <div class="row-num">9</div><div class="ok">North</div><div>Webcam Pro</div><div>2026-03</div><div class="muted">—</div>
+            <div class="row-num">10</div><div class="ok">East</div><div>Studio Headphones</div><div>2026-03</div><div class="num">214000</div>
+          </div>
+          <div class="notes"><span class="dot"></span><b>Mosaix noticed:</b> 1 blank region · 3 region spellings · mixed dates · currency text</div>
+        </div>
+
+        <!-- TRANSFORM -->
+        <div class="rail">
+          <div class="spark">✦</div>
+          <div class="lbl">Reading</div>
+          <div class="bar"></div>
+          <div class="sec">11,200 rows</div>
+          <div class="sec">cleaned in 4s</div>
+        </div>
+
+        <!-- AFTER: generated mosaic dashboard -->
+        <div class="mosaic">
+          <div class="clean-badge">Cleaned in 4s</div>
+          <div class="mt hero">
+            <div class="k">Total Revenue <span style="opacity:.6">ⓘ</span></div>
+            <div class="v">₹4.61 Cr</div>
+            <div class="delta"><i>▲ 12.4%</i> <span style="color:#9db0a7;font-weight:500;font-size:10.5px;">vs prev</span></div>
+            <div class="hchart">
+              <svg width="100%" height="106" viewBox="0 0 250 106" preserveAspectRatio="none">
+                <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".38"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="rgba(255,255,255,.08)" stroke-width="1"><line x1="0" y1="20" x2="250" y2="20"/><line x1="0" y1="52" x2="250" y2="52"/><line x1="0" y1="84" x2="250" y2="84"/></g>
+                <path d="M0 90 C18 84 30 76 48 78 C68 80 80 66 100 62 C120 58 132 62 152 52 C172 42 184 40 204 32 C224 24 236 22 250 14 L250 102 L0 102 Z" fill="url(#hg)"/>
+                <path d="M0 90 C18 84 30 76 48 78 C68 80 80 66 100 62 C120 58 132 62 152 52 C172 42 184 40 204 32 C224 24 236 22 250 14" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M0 96 C20 92 34 88 54 88 C76 88 90 80 112 78 C136 76 148 70 170 66 C192 62 214 54 250 46" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+                <circle cx="250" cy="14" r="4.2" fill="#34d399" stroke="#10201b" stroke-width="2.2"/>
+              </svg>
+              <div class="legend"><span><i style="background:#34d399"></i>Revenue</span><span><i style="background:#fbbf24"></i>Profit</span><span style="margin-left:auto">Jan → Nov</span></div>
+            </div>
+          </div>
+
+          <div class="mt">
+            <div class="k">Revenue by month <span style="color:#a6b4ac">⋯</span></div>
+            <div class="cbars">
+              <i style="height:42%;background:#047857"></i><i style="height:54%;background:#047857"></i><i style="height:48%;background:#f59e0b"></i><i style="height:66%;background:#047857"></i><i style="height:76%;background:#047857"></i><i style="height:92%;background:#f43f5e"></i>
+            </div>
+            <div class="cbars-l"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span></div>
+          </div>
+
+          <div class="mt">
+            <div class="k">Revenue by region <span style="color:#a6b4ac">⋯</span></div>
+            <div class="ring-row">
+              <svg width="74" height="74" viewBox="0 0 74 74" style="flex-shrink:0">
+                <circle cx="37" cy="37" r="26" fill="none" stroke="#eef2ea" stroke-width="11"/>
+                <circle cx="37" cy="37" r="26" fill="none" stroke="#047857" stroke-width="11" stroke-dasharray="80 163.4" transform="rotate(-90 37 37)"/>
+                <circle cx="37" cy="37" r="26" fill="none" stroke="#f59e0b" stroke-width="11" stroke-dasharray="44 163.4" stroke-dashoffset="-80" transform="rotate(-90 37 37)"/>
+                <circle cx="37" cy="37" r="26" fill="none" stroke="#f43f5e" stroke-width="11" stroke-dasharray="24 163.4" stroke-dashoffset="-124" transform="rotate(-90 37 37)"/>
+              </svg>
+              <div class="ring-tx">
+                <div class="n">North leads</div>
+                <div class="s">₹1.42 Cr · 31%</div>
+                <div class="c">
+                  <span><i style="background:#047857"></i>North 31%</span>
+                  <span><i style="background:#f59e0b"></i>South 23%</span>
+                  <span><i style="background:#f43f5e"></i>West 18%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="no">1</div><div><div class="t">Drop a file</div><div class="d">CSV, XLSX or XLS — even messy ones</div></div></div>
+        <div class="sep"></div>
+        <div class="step"><div class="no">2</div><div><div class="t">Tweak in plain English</div><div class="d">“Show profit by month by region”</div></div></div>
+        <div class="sep"></div>
+        <div class="step"><div class="no">3</div><div><div class="t">Share one link</div><div class="d">Live page, embed, PDF or PNG</div></div></div>
+      </div>
+      <div class="footline">mosaix.io · landing concept v2 (centered drop-zone + before→after stage)</div>
+      <div class="foot-right">#10201b · #047857 · #f59e0b · #f43f5e · Sora + DM Sans</div>
+    </div>
+  </div>
+</body>
+</html>

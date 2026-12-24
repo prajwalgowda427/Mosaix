@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosaix — Brand Board</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; height: 1120px; overflow: hidden; background: #f7f9f4; font-family: 'DM Sans', 'Segoe UI', sans-serif; color: #10201b; padding: 48px 60px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+  .logo-row { display: flex; align-items: center; gap: 16px; }
+  .mark { width: 58px; height: 58px; border-radius: 15px; background: #10201b; display: flex; align-items: flex-end; justify-content: center; gap: 5px; padding: 0 10.6px 12.1px; }
+  .mark i { display: block; width: 9.5px; border-radius: 3.6px; }
+  .tile { border-radius: 4px; background: #fff; } .tile.dim { background: rgba(255,255,255,.62); } .tile.amber { background: #fb7185; }
+  .wm { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -1.8px; }
+  .tag { font-size: 14px; color: #5f6f67; margin-left: 14px; padding-left: 18px; border-left: 1px solid #dde5dc; }
+  .right-label { text-align: right; }
+  .right-label .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #047857; font-weight: 600; }
+  .right-label h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -.8px; margin-top: 4px; }
+
+  .section-title { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5f6f67; font-weight: 600; margin-bottom: 12px; }
+  .section-title b { color: #047857; }
+
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .sw-card { border-radius: 18px; overflow: hidden; border: 1px solid #dde5dc; background: #fff; box-shadow: 0 1px 2px rgba(16,32,27,.04), 0 10px 24px -16px rgba(16,32,27,.2); }
+  .sw-color { height: 96px; display: flex; align-items: flex-end; padding: 10px 12px; }
+  .sw-color span { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; background: rgba(255,255,255,.16); color: #fff; padding: 4px 8px; border-radius: 6px; backdrop-filter: blur(4px); }
+  .sw-color.dark span { background: rgba(255,255,255,.14); }
+  .sw-color.light span { background: rgba(16,32,27,.06); color: #2e4038; }
+  .sw-meta { padding: 11px 14px 13px; }
+  .sw-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 15px; }
+  .sw-hex { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5f6f67; margin-top: 2px; }
+  .sw-use { font-size: 11.5px; color: #8a9a92; margin-top: 4px; }
+
+  .chart-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .chart-row .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a9a92; margin-right: 6px; letter-spacing: .08em; }
+  .pill { height: 26px; border-radius: 999px; padding: 0 12px; display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #dde5dc; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #2e4038; }
+  .pill i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+
+  .grid2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; margin-top: 24px; }
+  .panel { background: #fff; border: 1px solid #dde5dc; border-radius: 22px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(16,32,27,.04), 0 16px 36px -24px rgba(16,32,27,.18); }
+  .type-card + .type-card { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #dde5dc; }
+  .type-tag { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #047857; background: #e7f5ee; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; font-weight: 600; }
+  .h-display { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -1.6px; line-height: 1.08; }
+  .h-display em { font-style: normal; background: linear-gradient(90deg,#047857,#f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .type-note { font-size: 12px; color: #8a9a92; margin-top: 7px; font-family: 'IBM Plex Mono', monospace; }
+  .h-body { font-size: 15px; color: #2e4038; line-height: 1.6; max-width: 520px; }
+  .h-body b { color: #10201b; }
+  .h-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 28px; letter-spacing: -1px; color: #10201b; }
+  .h-mono small { font-size: 15px; color: #10B981; font-weight: 600; margin-left: 8px; }
+  .scale-row { display: flex; gap: 14px; margin-top: 10px; font-size: 11.5px; color: #5f6f67; font-family: 'IBM Plex Mono', monospace; flex-wrap: wrap; }
+  .scale-row span b { color: #10201b; }
+
+  .ui-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .comp { background: #fff; border: 1px solid #dde5dc; border-radius: 20px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(16,32,27,.04), 0 16px 36px -24px rgba(16,32,27,.18); }
+  .comp .cap { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #8a9a92; margin-bottom: 13px; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 14px; margin-right: 8px; }
+  .btn-primary { background: #047857; color: #fff; box-shadow: 0 10px 20px -10px rgba(4,120,87,.65); }
+  .btn-secondary { background: #fff; color: #10201b; border: 1px solid #dde5dc; }
+  .btn-ghost { color: #047857; background: #e7f5ee; }
+  .dropzone { border: 1.5px dashed #6ee7b7; background: #f0f8f2; border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 12px; }
+  .dropzone .ic { width: 40px; height: 40px; border-radius: 12px; background: #047857; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 700; }
+  .dropzone .t1 { font-weight: 600; font-size: 13.5px; } .dropzone .t2 { font-size: 12px; color: #5f6f67; margin-top: 2px; }
+  .kpi { border: 1px solid #dde5dc; border-radius: 14px; padding: 14px 16px; }
+  .kpi .k { font-size: 12px; color: #5f6f67; font-weight: 500; }
+  .kpi .v { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 25px; letter-spacing: -1px; margin-top: 5px; }
+  .kpi .d { font-size: 12px; color: #10B981; font-weight: 600; margin-top: 4px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .b-pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+  .mini-bars { display: flex; align-items: flex-end; gap: 8px; height: 92px; padding-top: 6px; }
+  .mini-bars div { flex: 1; border-radius: 6px 6px 3px 3px; }
+
+  .foot { display: flex; justify-content: space-between; color: #8a9a92; font-size: 12px; margin-top: 20px; font-family: 'IBM Plex Mono', monospace; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo-row">
+      <div class="mark"><i style="height:15.7px;background:#10b981"></i><i style="height:27.8px;background:#f59e0b"></i><i style="height:21.8px;background:#f43f5e"></i></div>
+      <div class="wm">Mosaix</div>
+      <div class="tag">Upload a spreadsheet. Get a dashboard in 60 seconds.</div>
+    </div>
+    <div class="right-label">
+      <div class="eyebrow">Brand Style Guide · v2.0</div>
+      <h1>Colors · Typography · UI</h1>
+    </div>
+  </div>
+
+  <div class="section-title"><b>01</b> Core color palette</div>
+  <div class="swatches">
+    <div class="sw-card"><div class="sw-color dark" style="background:#10201b"><span>#10201b</span></div><div class="sw-meta"><div class="sw-name">Pine Ink</div><div class="sw-hex">#10201b</div><div class="sw-use">Headings, body, dark sections</div></div></div>
+    <div class="sw-card"><div class="sw-color" style="background:#047857"><span>#047857</span></div><div class="sw-meta"><div class="sw-name">Evergreen</div><div class="sw-hex">#047857</div><div class="sw-use">Primary buttons, links, active</div></div></div>
+    <div class="sw-card"><div class="sw-color" style="background:#f59e0b"><span>#f59e0b</span></div><div class="sw-meta"><div class="sw-name">Honey</div><div class="sw-hex">#f59e0b</div><div class="sw-use">Secondary accent, highlights, the tall bar</div></div></div>
+    <div class="sw-card"><div class="sw-color" style="background:#f43f5e"><span>#f43f5e</span></div><div class="sw-meta"><div class="sw-name">Coral</div><div class="sw-hex">#f43f5e</div><div class="sw-use">Alerts, emphasis, the 3rd bar</div></div></div>
+    <div class="sw-card"><div class="sw-color light" style="background:#f7f9f4;border-bottom:1px solid #dde5dc"><span>#f7f9f4</span></div><div class="sw-meta"><div class="sw-name">Paper</div><div class="sw-hex">#f7f9f4</div><div class="sw-use">App background · cards #FFF</div></div></div>
+  </div>
+  <div class="chart-row">
+    <span class="lbl">CHART SERIES</span>
+    <div class="pill"><i style="background:#047857"></i>#047857</div>
+    <div class="pill"><i style="background:#f59e0b"></i>#f59e0b</div>
+    <div class="pill"><i style="background:#f43f5e"></i>#f43f5e</div>
+    <div class="pill"><i style="background:#0ea5e9"></i>#0ea5e9</div>
+    <div class="pill"><i style="background:#8b5cf6"></i>#8b5cf6</div>
+    <div class="pill"><i style="background:#84cc16"></i>#84cc16</div>
+    <div class="pill"><i style="background:#10B981"></i>#10B981</div>
+    <span class="lbl" style="margin-left:12px">TEXT MUTED #5f6f67 · BORDER #dde5dc · RADIUS 16</span>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="section-title"><b>02</b> Typography</div>
+      <div class="type-card">
+        <div class="type-tag">Display · Sora 800</div>
+        <div class="h-display">Turn spreadsheets into <em>dashboards.</em></div>
+        <div class="type-note">Tracking -0.04em · 56–64px hero · 32px section · 24px card title</div>
+      </div>
+      <div class="type-card">
+        <div class="type-tag">Body · DM Sans 400 / 500 / 600</div>
+        <div class="h-body">Upload any CSV or Excel file and get a clean, editable dashboard in under a minute. <b>No setup, no SQL, no BI skills needed.</b> Ask AI to tweak any chart in plain English.</div>
+        <div class="type-note">16px / 1.6 · secondary text #5f6f67</div>
+      </div>
+      <div class="type-card">
+        <div class="type-tag">Data · IBM Plex Mono 600</div>
+        <div class="h-mono">₹4.61 Cr <small>+12.4%</small></div>
+        <div class="type-note">KPI values, deltas, table numbers, code · tabular figures</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title"><b>03</b> In the product</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="kpi">
+          <div class="k">Total Revenue</div>
+          <div class="v">₹4.61 Cr</div>
+          <div class="d">▲ 12.4% vs prev</div>
+          <svg width="100%" height="34" viewBox="0 0 180 34" style="margin-top:8px">
+            <defs><linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#047857" stop-opacity=".22"/><stop offset="1" stop-color="#047857" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 28 L22 24 L44 26 L66 18 L88 20 L110 12 L132 14 L154 7 L180 4 L180 34 L0 34 Z" fill="url(#sp1)"/>
+            <path d="M0 28 L22 24 L44 26 L66 18 L88 20 L110 12 L132 14 L154 7 L180 4" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="comp" style="padding:16px; border-radius:16px; box-shadow:none;">
+          <div class="cap" style="margin-bottom:10px">Revenue by region</div>
+          <div class="mini-bars">
+            <div style="height:82%; background:linear-gradient(180deg,#047857,#10b981)"></div>
+            <div style="height:62%; background:#f59e0b"></div>
+            <div style="height:48%; background:#8b5cf6"></div>
+            <div style="height:36%; background:#f43f5e"></div>
+            <div style="height:24%; background:#84cc16"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dropzone" style="margin-top:14px;">
+        <div class="ic">↑</div>
+        <div><div class="t1">Drop your CSV or Excel file</div><div class="t2">or click to browse · max 25 MB</div></div>
+      </div>
+      <div class="badge-row" style="margin-top:14px;">
+        <span class="b-pill" style="background:#e7f5ee;color:#047857">● AI generated</span>
+        <span class="b-pill" style="background:#D1FAE5;color:#047857">▲ +12.4%</span>
+        <span class="b-pill" style="background:#ffe4e6;color:#be123c">Data notes · 2</span>
+        <span class="b-pill" style="background:#eef2ea;color:#4a5a52">CSV · XLSX</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui-grid">
+    <div class="comp">
+      <div class="cap">Buttons</div>
+      <div><span class="btn btn-primary">Upload your file</span><span class="btn btn-secondary">Try a demo</span></div>
+      <div style="margin-top:10px;"><span class="btn btn-ghost" style="height:38px;">Ask AI ✦</span><span class="btn btn-secondary" style="height:38px;font-size:13px;">Share</span></div>
+    </div>
+    <div class="comp">
+      <div class="cap">Voice &amp; microcopy</div>
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.3px;">"Every chart explains itself."</div>
+      <div style="font-size:12.5px;color:#5f6f67;line-height:1.55;margin-top:6px;">Plain-spoken, confident, helpful. Short sentences. Say "dashboard" and "spreadsheet", not "semantic layer".</div>
+    </div>
+    <div class="comp">
+      <div class="cap">Shape &amp; depth</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:46px;height:46px;border-radius:16px;background:#047857;box-shadow:0 12px 22px -10px rgba(4,120,87,.6)"></div>
+        <div style="width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid #dde5dc"></div>
+        <div style="width:46px;height:46px;border-radius:999px;background:#f59e0b"></div>
+        <div style="width:46px;height:46px;border-radius:14px;background:#10201b"></div>
+      </div>
+      <div class="type-note" style="margin-top:12px;">Card 16px · Button 12px · Pill 999 · Tile 8px<br>Shadow: soft, low-opacity pine</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>mosaix.io · brand v2.0 · Dec 2026</span><span>Fonts: Sora · DM Sans · IBM Plex Mono (Google Fonts)</span></div>
+</body>
+</html>

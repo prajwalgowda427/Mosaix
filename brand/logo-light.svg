@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 148" width="640" height="148">
+  <g transform="translate(10 10)">
+    <rect width="128" height="128" rx="34" fill="#10201B"/>
+    <rect x="21.5" y="66.6" width="21" height="34.7" rx="8" fill="#10B981"/>
+    <rect x="53.5" y="40" width="21" height="61.3" rx="8" fill="#F59E0B"/>
+    <rect x="85.5" y="53.3" width="21" height="48" rx="8" fill="#F43F5E"/>
+  </g>
+  <text x="166" y="103" font-family="'Sora','Segoe UI',Arial,sans-serif" font-weight="800" font-size="96" letter-spacing="-4.5" fill="#10201B">Mosaix</text>
+</svg>
