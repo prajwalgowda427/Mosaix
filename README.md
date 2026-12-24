@@ -1,1 +1,68 @@
 # Mosaix
+
+**Upload a spreadsheet. Get a dashboard in 60 seconds.**
+
+Mosaix is a file-first AI dashboard builder: upload a CSV or Excel file and get a clean, editable, shareable dashboard — no data warehouse, no BI skills, no setup.
+
+> Planning and research are complete. The MVP is being built — see the [roadmap](docs/07-roadmap-costs-risks.md) and [implementation checklist](docs/06-implementation-checklist.md).
+
+## Why Mosaix
+
+- Small businesses, agencies and teams live in spreadsheets, but turning them into dashboards today takes hours in Excel or days learning Power BI/Tableau.
+- Existing tools are either too heavy/expensive (Power BI, Tableau, ThoughtSpot, Zoho), too manual (Google Data Studio), developer-oriented (Metabase, Superset), or chat-first with dashboards as a by-product (Julius, Powerdrill, ChatGPT).
+- Mosaix owns the wedge: **file-first + instant auto-generated dashboard + editable + shareable**, at SMB pricing.
+
+## Planning docs
+
+| Doc | What's inside |
+|---|---|
+| [Market research](docs/01-market-research.md) | Competitor pricing/features, gaps, target segments |
+| [Product strategy](docs/02-product-strategy.md) | Positioning, differentiation, personas, MVP scope, pricing, GTM |
+| [Architecture](docs/03-architecture.md) | System design, tech stack, pipeline, security, scaling, costs |
+| [Workflows](docs/04-workflow.md) | User journey, job states, edge cases, screens |
+| [Data model & API](docs/05-data-model-and-api.md) | DB schema, widget JSON spec, AI contracts, REST API |
+| [Implementation checklist](docs/06-implementation-checklist.md) | Full build checklist by epic (P0/P1/P2) |
+| [Roadmap, costs & risks](docs/07-roadmap-costs-risks.md) | Week-by-week plan, costs, unit economics, validation |
+| [Sources](docs/08-sources.md) | Sources fetched + research notes |
+| [Docs index](docs/README.md) | Original overview / reading order |
+
+## Planned MVP (v0.1)
+
+- Auth (Google + email magic link), anonymous sandbox upload
+- CSV / XLSX upload with messy-file parsing (header detection, type inference, Indian date/number formats)
+- Automatic profiling + AI planner (validated JSON specs, deterministic fallback)
+- Dashboard: KPI cards, bar/line/area/pie/donut/table, filters, auto insights
+- Manual editing + natural-language "Ask AI" refinement with undo
+- Public share links, PNG/PDF export, refresh by re-uploading a newer file
+- Simple plans/paywall, marketing site
+
+## Planned stack
+
+- **Web:** Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui + Apache ECharts
+- **Worker:** Python (FastAPI, Polars, DuckDB, python-calamine/openpyxl)
+- **Data:** Postgres (Neon/Supabase) + Cloudflare R2 + Redis / pg-boss queue
+- **AI:** LLM provider adapter with structured JSON output + deterministic fallback planner
+- **Payments:** Razorpay (India) / Stripe
+
+## Repository structure
+
+```
+apps/web/          # Next.js app (UI + API + share pages)
+services/worker/   # Python ingestion, profiling, query engine, AI planner
+packages/shared/   # Shared JSON schemas / types
+docs/              # Research & planning docs
+```
+
+## Status
+
+- [x] Market research, product strategy, architecture, workflows, checklists
+- [ ] Epic 0 — Foundation (monorepo scaffold, docker-compose, DB schema, auth)
+- [ ] Epic 1 — Upload, ingest & parsing
+- [ ] Epic 2 — Profiling & data quality
+- [ ] Epic 3 — AI planner + fallback
+- [ ] Epic 4 — Query engine
+- [ ] Epic 5+ — Dashboard UI, editing, AI refine, sharing, refresh, billing, launch
+
+## Naming / branding
+
+Product name: **Mosaix**. Domain candidates checked (RDAP, Dec 2026): `mosaix.io`, `mosaix.co`, `trymosaix.com`, `usemosaix.com` appeared available; `mosaix.com`, `.ai`, `.in`, `.app` registered. Verify at a registrar and run a trademark search before buying branding.
