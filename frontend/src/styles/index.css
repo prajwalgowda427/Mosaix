@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* Mosaix "Evergreen" tokens — single source of truth: brand/BRAND.md */
+@theme {
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-pine: #10201b;
+  --color-pine-deep: #0c1a16;
+  --color-pine-soft: #16352c;
+  --color-body: #2e4038;
+  --color-moss: #5f6f67;
+  --color-sage: #8a9a92;
+  --color-mist: #a6b4ac;
+  --color-paper: #f7f9f4;
+  --color-cream: #fbfcfa;
+  --color-line: #dde5dc;
+  --color-line-soft: #eef2ea;
+  --color-evergreen: #047857;
+  --color-evergreen-dark: #065f46;
+  --color-mint: #e7f5ee;
+  --color-emerald: #10b981;
+  --color-honey: #f59e0b;
+  --color-coral: #f43f5e;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-pine);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(4, 120, 87, 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-evergreen);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .page-glow {
+    background:
+      radial-gradient(900px 360px at 50% -4%, rgba(4, 120, 87, 0.1), transparent 65%),
+      radial-gradient(520px 300px at 96% 88%, rgba(245, 158, 11, 0.08), transparent 65%),
+      radial-gradient(520px 300px at 3% 82%, rgba(244, 63, 94, 0.06), transparent 65%);
+  }
+
+  .dot-layer {
+    background-image: radial-gradient(rgba(16, 32, 27, 0.1) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 46%, transparent 88%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 46%, transparent 88%);
+  }
+
+  .dash-line-x {
+    background-image: repeating-linear-gradient(90deg, #b9c9c1 0 6px, transparent 6px 11px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

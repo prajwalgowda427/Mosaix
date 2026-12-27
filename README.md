@@ -38,26 +38,37 @@ Mosaix is a file-first AI dashboard builder: upload a CSV or Excel file and get 
 
 ## Planned stack
 
-- **Web:** Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui + Apache ECharts
-- **Worker:** Python (FastAPI, Polars, DuckDB, python-calamine/openpyxl)
-- **Data:** Postgres (Neon/Supabase) + Cloudflare R2 + Redis / pg-boss queue
-- **AI:** LLM provider adapter with structured JSON output + deterministic fallback planner
-- **Payments:** Razorpay (India) / Stripe
+- **Frontend:** React + JavaScript (Vite) + Tailwind CSS, Apache ECharts — landing page, dashboard app and public share pages
+- **Backend:** Python microservices (FastAPI) — gateway, auth, datasets, planner, shares
+- **Data:** MySQL for app metadata; Polars + DuckDB on Parquet for dataset analytics
+- **AI:** optional LLM provider adapter with structured JSON output + deterministic fallback planner
+- **Payments / cloud storage:** Razorpay or Stripe, Cloudflare R2 — added as features land
 
 ## Repository structure
 
 ```
-apps/web/          # Next.js app (UI + API + share pages)
-services/worker/   # Python ingestion, profiling, query engine, AI planner
-packages/shared/   # Shared JSON schemas / types
+frontend/          # React + JavaScript (Vite) — landing page first, then the app
+services/          # Python microservices (FastAPI + MySQL) — added after the landing page
 brand/             # Logo SVGs, brand guide, PNG mockups (see brand/BRAND.md)
 docs/              # Research & planning docs
+```
+
+> Planning docs in `docs/` were written earlier with a Next.js + Postgres stack; where they differ,
+> the stack above is the current decision.
+
+## Run the landing page
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
 ```
 
 ## Status
 
 - [x] Market research, product strategy, architecture, workflows, checklists
-- [ ] Epic 0 — Foundation (monorepo scaffold, docker-compose, DB schema, auth)
+- [x] Brand v2.0 "Evergreen" + landing page (React + Vite + Tailwind, `frontend/`)
+- [ ] Epic 0 — Foundation (FastAPI microservices, MySQL schema, auth)
 - [ ] Epic 1 — Upload, ingest & parsing
 - [ ] Epic 2 — Profiling & data quality
 - [ ] Epic 3 — AI planner + fallback
