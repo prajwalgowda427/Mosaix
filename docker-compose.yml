@@ -1,0 +1,21 @@
+name: mosaix
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: mosaix-frontend:local
+    container_name: mosaix-frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+# Backend microservices (gateway, auth, datasets, planner, shares) and MySQL
+# arrive in later branches and will be added to this same compose file.

@@ -56,7 +56,30 @@ docs/              # Research & planning docs
 > Planning docs in `docs/` were written earlier with a Next.js + Postgres stack; where they differ,
 > the stack above is the current decision.
 
-## Run the landing page
+## Run with Docker
+
+Requires Docker Desktop (the daemon must be running).
+
+```bash
+# Production-style build: React build served by nginx -> http://localhost:8080
+docker compose up --build -d
+docker compose ps            # should show "healthy"
+docker compose down          # stop
+
+# Development: Vite dev server with hot reload -> http://localhost:5173
+docker compose -f docker-compose.dev.yml up
+```
+
+| File | Purpose |
+|---|---|
+| `docker-compose.yml` | `frontend` service (`mosaix-frontend:local`), nginx on port `8080`; backend services + MySQL get added here later |
+| `docker-compose.dev.yml` | Vite dev server in `node:22-alpine` on port `5173`, bind-mounts `frontend/` |
+| `frontend/Dockerfile` | Multi-stage: `node:22-alpine` build → `nginx:1.27-alpine` runtime, with healthcheck |
+| `frontend/nginx.conf` | SPA fallback, gzip, immutable cache for hashed `/assets`, security headers |
+
+## Run without Docker (optional)
+
+Needs Node.js 22+ on the host.
 
 ```bash
 cd frontend

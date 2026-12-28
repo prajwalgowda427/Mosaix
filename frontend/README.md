@@ -2,7 +2,23 @@
 
 React + JavaScript (Vite) landing page. Part of the Mosaix repo (`landing-page` branch).
 
-## Run locally
+## Run with Docker (recommended)
+
+From the repo root, with Docker Desktop running:
+
+```bash
+docker compose up --build -d                    # http://localhost:8080 (nginx serving the build)
+docker compose -f docker-compose.dev.yml up     # http://localhost:5173 (Vite dev server, hot reload)
+```
+
+The production image is multi-stage (`frontend/Dockerfile`): `node:22-alpine` runs `npm ci && npm run
+build`, then `nginx:1.27-alpine` serves `dist/` using `frontend/nginx.conf` (SPA fallback, gzip,
+long-lived cache for hashed assets). `frontend/.dockerignore` keeps `node_modules/` and `dist/` out
+of the build context, so nothing from the host is needed.
+
+## Run without Docker (optional)
+
+Needs Node.js 22+ on the host.
 
 ```bash
 cd frontend
@@ -38,6 +54,9 @@ src/
     Footer.jsx
     Logo.jsx / Icons.jsx
 public/favicon.svg        # Rising Bars mark
+Dockerfile                # node:22-alpine build -> nginx:1.27-alpine runtime
+nginx.conf                # SPA fallback, gzip, asset caching, security headers
+.dockerignore
 ```
 
 The header links, "Sign in", "Open Mosaix" and the file drop zone are placeholders until the
