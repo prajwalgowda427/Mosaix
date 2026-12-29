@@ -1,28 +1,144 @@
 @import 'tailwindcss';
 
-/* Mosaix "Evergreen" tokens — single source of truth: brand/BRAND.md */
+/* Class-based dark mode: ThemeToggle adds .dark to <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Mosaix "Evergreen" tokens — light values in :root, dark values in .dark
+   Source of truth: brand/BRAND.md (dark surfaces: #0A1613 / #12241E / #34D399)
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --c-bg: #f7f9f4;
+  --c-surface: #ffffff;
+  --c-surface-2: #fbfcfa;
+  --c-surface-3: #f4f7f1;
+  --c-border: #dde5dc;
+  --c-border-soft: #eef2ea;
+
+  --c-ink: #10201b;
+  --c-body: #2e4038;
+  --c-muted: #5f6f67;
+  --c-faint: #8a9a92;
+  --c-mist: #a6b4ac;
+  --c-chip-text: #4a5a52;
+
+  --c-primary: #047857;
+  --c-primary-hover: #065f46;
+  --c-on-primary: #ffffff;
+  --c-primary-soft: #e7f5ee;
+  --c-primary-ring: #6ee7b7;
+
+  --c-warn-bg: #fef6e7;
+  --c-warn-border: #fbe3b5;
+  --c-warn-text: #a8791b;
+
+  --c-ok-bg: #effaf3;
+  --c-ok-text: #065f46;
+  --c-ok-ring: #b7ebc9;
+
+  --c-dirty-bg: #fff8ec;
+  --c-dirty-text: #7c4a03;
+  --c-dirty-ring: #fbe3b5;
+
+  --c-series-1: #047857;
+  --c-series-2: #f59e0b;
+  --c-series-3: #f43f5e;
+
+  --c-rail: #b9c9c1;
+  --c-dot: rgba(16, 32, 27, 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --c-bg: #0a1613;
+  --c-surface: #12241e;
+  --c-surface-2: #172b24;
+  --c-surface-3: #1b322a;
+  --c-border: #1f3a31;
+  --c-border-soft: #1a332b;
+
+  --c-ink: #f7f9f4;
+  --c-body: #d6e3dc;
+  --c-muted: #9db0a7;
+  --c-faint: #8aa198;
+  --c-mist: #6a8278;
+  --c-chip-text: #bccdc5;
+
+  --c-primary: #34d399;
+  --c-primary-hover: #6ee7b7;
+  --c-on-primary: #052e22;
+  --c-primary-soft: #12332a;
+  --c-primary-ring: #2f7a62;
+
+  --c-warn-bg: #2b2413;
+  --c-warn-border: #5c4a1f;
+  --c-warn-text: #fcd34d;
+
+  --c-ok-bg: #113128;
+  --c-ok-text: #6ee7b7;
+  --c-ok-ring: #1f5a46;
+
+  --c-dirty-bg: #2f2716;
+  --c-dirty-text: #fcd34d;
+  --c-dirty-ring: #5c4a1f;
+
+  --c-series-1: #34d399;
+  --c-series-2: #fbbf24;
+  --c-series-3: #fb7185;
+
+  --c-rail: #3a5a4f;
+  --c-dot: rgba(247, 249, 244, 0.07);
+}
+
+/* Semantic utilities -> CSS variables, so `bg-surface`, `text-pine`, ... switch with .dark */
+@theme inline {
+  --color-pine: var(--c-ink);
+  --color-ink: var(--c-ink);
+  --color-body: var(--c-body);
+  --color-moss: var(--c-muted);
+  --color-sage: var(--c-faint);
+  --color-mist: var(--c-mist);
+  --color-chip: var(--c-chip-text);
+
+  --color-paper: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-cream: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-line: var(--c-border);
+  --color-line-soft: var(--c-border-soft);
+
+  --color-evergreen: var(--c-primary);
+  --color-evergreen-dark: var(--c-primary-hover);
+  --color-on-primary: var(--c-on-primary);
+  --color-mint: var(--c-primary-soft);
+  --color-primary-ring: var(--c-primary-ring);
+
+  --color-warn-soft: var(--c-warn-bg);
+  --color-warn-line: var(--c-warn-border);
+  --color-warn-ink: var(--c-warn-text);
+
+  --color-ok-soft: var(--c-ok-bg);
+  --color-ok-ink: var(--c-ok-text);
+  --color-dirty-soft: var(--c-dirty-bg);
+  --color-dirty-ink: var(--c-dirty-text);
+
+  /* Static brand colors — identical in light and dark */
+  --color-panel: #10201b;
+  --color-cloud: #f7f9f4;
+  --color-pine-soft: #16352c;
+  --color-pine-deep: #0c1a16;
+  --color-honey: #f59e0b;
+  --color-coral: #f43f5e;
+  --color-emerald: #10b981;
+}
+
 @theme {
   --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
-
-  --color-pine: #10201b;
-  --color-pine-deep: #0c1a16;
-  --color-pine-soft: #16352c;
-  --color-body: #2e4038;
-  --color-moss: #5f6f67;
-  --color-sage: #8a9a92;
-  --color-mist: #a6b4ac;
-  --color-paper: #f7f9f4;
-  --color-cream: #fbfcfa;
-  --color-line: #dde5dc;
-  --color-line-soft: #eef2ea;
-  --color-evergreen: #047857;
-  --color-evergreen-dark: #065f46;
-  --color-mint: #e7f5ee;
-  --color-emerald: #10b981;
-  --color-honey: #f59e0b;
-  --color-coral: #f43f5e;
 
   --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 
@@ -44,8 +160,8 @@
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-pine);
+    background-color: var(--c-bg);
+    color: var(--c-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -55,8 +171,12 @@
     background: rgba(4, 120, 87, 0.18);
   }
 
+  .dark ::selection {
+    background: rgba(52, 211, 153, 0.24);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-evergreen);
+    outline: 2px solid var(--c-primary);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -70,15 +190,22 @@
       radial-gradient(520px 300px at 3% 82%, rgba(244, 63, 94, 0.06), transparent 65%);
   }
 
+  .dark .page-glow {
+    background:
+      radial-gradient(900px 360px at 50% -4%, rgba(52, 211, 153, 0.1), transparent 65%),
+      radial-gradient(520px 300px at 96% 88%, rgba(245, 158, 11, 0.06), transparent 65%),
+      radial-gradient(520px 300px at 3% 82%, rgba(244, 63, 94, 0.05), transparent 65%);
+  }
+
   .dot-layer {
-    background-image: radial-gradient(rgba(16, 32, 27, 0.1) 1px, transparent 1px);
+    background-image: radial-gradient(var(--c-dot) 1px, transparent 1px);
     background-size: 26px 26px;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 46%, transparent 88%);
     mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 46%, transparent 88%);
   }
 
   .dash-line-x {
-    background-image: repeating-linear-gradient(90deg, #b9c9c1 0 6px, transparent 6px 11px);
+    background-image: repeating-linear-gradient(90deg, var(--c-rail) 0 6px, transparent 6px 11px);
   }
 }
 

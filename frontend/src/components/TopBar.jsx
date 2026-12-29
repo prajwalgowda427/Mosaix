@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Logo from './Logo.jsx'
-import { MenuIcon, CloseIcon, ArrowUpRightIcon } from './Icons.jsx'
+import { MenuIcon, CloseIcon, ArrowUpRightIcon, SunIcon, MoonIcon } from './Icons.jsx'
+import { useTheme } from '../hooks/useTheme.js'
 
 // Templates / Pricing / Changelog pages arrive in later branches — placeholders for now.
 const links = [
@@ -12,6 +13,7 @@ const links = [
 
 export default function TopBar() {
   const [open, setOpen] = useState(false)
+  const { isDark, toggleTheme } = useTheme()
 
   return (
     <header className="sticky top-0 z-40 bg-paper/80 backdrop-blur-md">
@@ -22,7 +24,7 @@ export default function TopBar() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-0.5 rounded-full border border-line bg-white/70 p-1 text-[13.5px] font-semibold text-[#4a5a52] backdrop-blur lg:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 text-[13.5px] font-semibold text-chip backdrop-blur lg:flex"
         >
           {links.map((link) => (
             <a
@@ -31,8 +33,8 @@ export default function TopBar() {
               aria-current={link.active ? 'page' : undefined}
               className={
                 link.active
-                  ? 'rounded-full bg-pine px-4 py-2 text-paper'
-                  : 'rounded-full px-4 py-2 transition-colors hover:bg-white hover:text-pine'
+                  ? 'rounded-full bg-ink px-4 py-2 text-paper'
+                  : 'rounded-full px-4 py-2 transition-colors hover:bg-surface-2 hover:text-pine'
               }
             >
               {link.label}
@@ -40,23 +42,33 @@ export default function TopBar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <a
             href="#signin"
-            className="hidden text-sm font-semibold text-[#4a5a52] transition-colors hover:text-pine sm:inline"
+            className="hidden text-sm font-semibold text-chip transition-colors hover:text-pine sm:inline"
           >
             Sign in
           </a>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={isDark}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="hidden size-10 shrink-0 items-center justify-center rounded-[11px] border border-line bg-surface/70 text-pine transition-colors hover:bg-surface-2 min-[380px]:inline-flex"
+          >
+            {isDark ? <SunIcon /> : <MoonIcon />}
+          </button>
           <a
             href="#open"
-            className="inline-flex h-10 items-center gap-1.5 rounded-[11px] bg-evergreen px-4 text-sm font-semibold text-white shadow-[0_12px_22px_-10px_rgba(4,120,87,0.7)] transition-colors hover:bg-evergreen-dark"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[11px] bg-evergreen px-3 text-sm font-semibold text-on-primary shadow-[0_12px_22px_-10px_rgba(4,120,87,0.7)] transition-colors hover:bg-evergreen-dark sm:px-4"
           >
             Open Mosaix
             <ArrowUpRightIcon className="size-4" />
           </a>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-[11px] border border-line bg-white/70 text-pine lg:hidden"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-[11px] border border-line bg-surface/70 text-pine lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -81,8 +93,8 @@ export default function TopBar() {
                   onClick={() => setOpen(false)}
                   className={
                     link.active
-                      ? 'block rounded-xl bg-pine px-4 py-3 text-paper'
-                      : 'block rounded-xl px-4 py-3 transition-colors hover:bg-white'
+                      ? 'block rounded-xl bg-ink px-4 py-3 text-paper'
+                      : 'block rounded-xl px-4 py-3 transition-colors hover:bg-surface-2'
                   }
                 >
                   {link.label}
@@ -97,6 +109,32 @@ export default function TopBar() {
               >
                 Sign in
               </a>
+            </li>
+            <li className="mt-1 border-t border-line pt-2">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                onClick={toggleTheme}
+                className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left transition-colors hover:bg-surface-2"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  {isDark ? <MoonIcon /> : <SunIcon />}
+                  Dark mode
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
+                    isDark ? 'bg-evergreen' : 'bg-line'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-0.5 size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] transition-transform ${
+                      isDark ? 'translate-x-[22px]' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+              </button>
             </li>
           </ul>
         </nav>

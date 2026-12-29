@@ -10,9 +10,9 @@ const bars = [
 ]
 
 const ringSegments = [
-  { color: '#047857', dash: '80 163.4', offset: 0 },
-  { color: '#f59e0b', dash: '44 163.4', offset: -80 },
-  { color: '#f43f5e', dash: '24 163.4', offset: -124 },
+  { key: 'series-1', color: 'var(--c-series-1)', dash: '80 163.4', offset: 0 },
+  { key: 'series-2', color: 'var(--c-series-2)', dash: '44 163.4', offset: -80 },
+  { key: 'series-3', color: 'var(--c-series-3)', dash: '24 163.4', offset: -124 },
 ]
 
 const legends = [
@@ -24,7 +24,7 @@ const legends = [
 function Tile({ className = '', children }) {
   return (
     <div
-      className={`relative flex min-w-0 flex-col rounded-[14px] bg-white px-3.5 py-3 ${className}`}
+      className={`relative flex min-w-0 flex-col rounded-[14px] bg-surface px-3.5 py-3 dark:bg-surface-2 ${className}`}
     >
       {children}
     </div>
@@ -45,15 +45,15 @@ function TileHead({ children, dark = false }) {
 
 export default function MosaicPanel() {
   return (
-    <div className="relative rounded-[20px] bg-pine p-3.5 shadow-[0_34px_60px_-30px_rgba(16,32,27,0.6),0_2px_5px_rgba(16,32,27,0.06)] transition-transform duration-500 sm:p-4 lg:rotate-[0.9deg] lg:hover:rotate-0">
-      <span className="absolute -top-3 right-5 z-10 inline-flex rotate-3 items-center gap-1 rounded-full bg-honey px-2.5 py-1 font-mono text-[10px] font-bold text-pine shadow-[0_10px_20px_-10px_rgba(16,32,27,0.5)]">
+    <div className="relative rounded-[20px] bg-panel p-3.5 shadow-[0_34px_60px_-30px_rgba(16,32,27,0.6),0_2px_5px_rgba(16,32,27,0.06)] transition-transform duration-500 dark:ring-1 dark:ring-line sm:p-4 lg:rotate-[0.9deg] lg:hover:rotate-0">
+      <span className="absolute -top-3 right-5 z-10 inline-flex rotate-3 items-center gap-1 rounded-full bg-honey px-2.5 py-1 font-mono text-[10px] font-bold text-[#10201b] shadow-[0_10px_20px_-10px_rgba(16,32,27,0.5)]">
         <CheckIcon className="size-3" />
         Cleaned in 4s
       </span>
 
       <div className="grid h-full grid-cols-1 gap-2.5 sm:grid-cols-2 sm:grid-rows-[auto_1fr]">
         {/* Hero KPI tile */}
-        <Tile className="overflow-hidden border border-white/[0.08] bg-linear-to-br from-pine-soft to-pine-deep px-4! py-4! text-paper sm:row-span-2">
+        <Tile className="overflow-hidden border border-white/[0.08] bg-linear-to-br from-pine-soft to-pine-deep px-4! py-4! text-cloud sm:row-span-2">
           <TileHead dark>
             Total Revenue
             <InfoIcon className="size-3.5 opacity-60" />
@@ -164,10 +164,17 @@ export default function MosaicPanel() {
               className="size-[68px] shrink-0 sm:size-[74px]"
               aria-label="Revenue share: North 31%, South 23%, West 18%"
             >
-              <circle cx="37" cy="37" r="26" fill="none" stroke="#eef2ea" strokeWidth="11" />
+              <circle
+                cx="37"
+                cy="37"
+                r="26"
+                fill="none"
+                stroke="var(--c-border-soft)"
+                strokeWidth="11"
+              />
               {ringSegments.map((segment) => (
                 <circle
-                  key={segment.color}
+                  key={segment.key}
                   cx="37"
                   cy="37"
                   r="26"

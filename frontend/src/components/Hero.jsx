@@ -73,10 +73,10 @@ export default function Hero() {
 
       {/* Drop zone is the primary CTA (no backend yet: selecting a file only previews its name) */}
       <div
-        className={`animate-rise relative mx-auto mt-6 flex w-full max-w-[660px] flex-col gap-2.5 rounded-[18px] border-[1.5px] bg-white p-2.5 text-left shadow-[0_24px_50px_-26px_rgba(16,32,27,0.35),0_2px_4px_rgba(16,32,27,0.04)] transition-all duration-200 sm:mt-7 sm:flex-row sm:items-center sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2 [animation-delay:180ms] ${
+        className={`animate-rise relative mx-auto mt-6 flex w-full max-w-[660px] flex-col gap-2.5 rounded-[18px] border-[1.5px] bg-surface p-2.5 text-left shadow-[0_24px_50px_-26px_rgba(16,32,27,0.35),0_2px_4px_rgba(16,32,27,0.04)] transition-all duration-200 sm:mt-7 sm:flex-row sm:items-center sm:gap-3 sm:py-2 sm:pl-5 sm:pr-2 [animation-delay:180ms] ${
           dragging
             ? 'border-evergreen ring-4 ring-evergreen/15'
-            : 'border-line hover:border-[#c3d4c8]'
+            : 'border-line hover:border-evergreen/40'
         }`}
         onDragEnter={handleDragOver}
         onDragOver={handleDragOver}
@@ -100,7 +100,7 @@ export default function Hero() {
           className="flex flex-1 items-center gap-3 rounded-xl text-left"
           aria-label={file ? `Selected file ${file.name}. Choose another file` : 'Choose a spreadsheet file'}
         >
-          <span className="grid size-[38px] shrink-0 place-items-center rounded-[11px] border-[1.5px] border-dashed border-[#6ee7b7] bg-mint text-evergreen">
+          <span className="grid size-[38px] shrink-0 place-items-center rounded-[11px] border-[1.5px] border-dashed border-primary-ring bg-mint text-evergreen">
             <UploadIcon className="size-[18px]" />
           </span>
           <span className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export default function Hero() {
         <button
           type="button"
           onClick={openPicker}
-          className="inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[13px] bg-evergreen px-5 text-[14.5px] font-semibold text-white shadow-[0_16px_28px_-14px_rgba(4,120,87,0.75)] transition-colors hover:bg-evergreen-dark sm:w-auto"
+          className="inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[13px] bg-evergreen px-5 text-[14.5px] font-semibold text-on-primary shadow-[0_16px_28px_-14px_rgba(4,120,87,0.75)] transition-colors hover:bg-evergreen-dark sm:w-auto"
         >
           {file ? 'Change file' : 'Build my dashboard'}
           <ArrowRightIcon className="size-4" />
@@ -136,13 +136,13 @@ export default function Hero() {
 
       <ul className="animate-rise mt-3.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12.5px] text-sage [animation-delay:240ms]">
         <li>
-          <strong className="font-semibold text-[#4a5a52]">No setup</strong> or modeling
+          <strong className="font-semibold text-chip">No setup</strong> or modeling
         </li>
         <li>
-          <strong className="font-semibold text-[#4a5a52]">No SQL</strong> needed
+          <strong className="font-semibold text-chip">No SQL</strong> needed
         </li>
         <li>
-          <strong className="font-semibold text-[#4a5a52]">Free</strong> while in beta
+          <strong className="font-semibold text-chip">Free</strong> while in beta
         </li>
       </ul>
     </section>

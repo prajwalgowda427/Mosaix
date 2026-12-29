@@ -1,6 +1,6 @@
 const tone = {
-  ok: 'bg-[#effaf3] text-[#065f46] shadow-[inset_0_0_0_1px_#b7ebc9]',
-  dirty: 'bg-[#fff8ec] text-[#7c4a03] shadow-[inset_0_0_0_1px_#fbe3b5]',
+  ok: 'bg-ok-soft text-ok-ink shadow-[inset_0_0_0_1px_var(--c-ok-ring)]',
+  dirty: 'bg-dirty-soft text-dirty-ink shadow-[inset_0_0_0_1px_var(--c-dirty-ring)]',
 }
 
 // Each cell: [value, tone?] — mirrors the "messy export" in brand/website-mockup.png
@@ -32,7 +32,7 @@ function Cell({ cell, numeric = false }) {
 
 export default function SpreadsheetSheet() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_34px_60px_-34px_rgba(16,32,27,0.32),0_2px_5px_rgba(16,32,27,0.04)] transition-transform duration-500 lg:-rotate-[1.1deg] lg:hover:rotate-0">
+    <div className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_34px_60px_-34px_rgba(16,32,27,0.32),0_2px_5px_rgba(16,32,27,0.04)] transition-transform duration-500 lg:-rotate-[1.1deg] lg:hover:rotate-0">
       <div className="flex h-11 shrink-0 items-center gap-2.5 border-b border-line bg-cream px-3.5">
         <span className="grid size-[26px] place-items-center rounded-[7px] bg-mint font-mono text-[9.5px] font-bold text-evergreen">
           XLS
@@ -40,7 +40,7 @@ export default function SpreadsheetSheet() {
         <span className="truncate font-mono text-[11.5px] font-semibold text-pine">
           sales_2026.xlsx
         </span>
-        <span className="ml-auto shrink-0 rounded-full border border-[#fbe3b5] bg-[#fef6e7] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#a8791b]">
+        <span className="ml-auto shrink-0 rounded-full border border-warn-line bg-warn-soft px-2 py-0.5 font-mono text-[9.5px] font-semibold text-warn-ink">
           RAW · 4 issues found
         </span>
       </div>
@@ -60,19 +60,19 @@ export default function SpreadsheetSheet() {
           </colgroup>
           <thead>
             <tr>
-              <th className="border-b border-r border-line-soft bg-[#f4f7f1] p-0" />
+              <th className="border-b border-r border-line-soft bg-surface-3 p-0" />
               {['A', 'B', 'C', 'D'].map((letter) => (
                 <th
                   key={letter}
                   scope="col"
-                  className="border-b border-r border-line-soft bg-[#f4f7f1] px-2.5 py-1.5 text-center font-mono text-[9px] font-semibold text-sage last:border-r-0"
+                  className="border-b border-r border-line-soft bg-surface-3 px-2.5 py-1.5 text-center font-mono text-[9px] font-semibold text-sage last:border-r-0"
                 >
                   {letter}
                 </th>
               ))}
             </tr>
             <tr>
-              <td className="border-b border-r border-line-soft bg-[#f4f7f1] px-2.5 py-1.5 text-center font-mono text-[9px] text-sage">
+              <td className="border-b border-r border-line-soft bg-surface-3 px-2.5 py-1.5 text-center font-mono text-[9px] text-sage">
                 1
               </td>
               {['region', 'product', 'month', 'revenue'].map((name) => (
@@ -89,7 +89,7 @@ export default function SpreadsheetSheet() {
           <tbody>
             {rows.map((row) => (
               <tr key={row.n}>
-                <td className="border-b border-r border-line-soft bg-[#f4f7f1] px-2.5 py-[7px] text-center font-mono text-[9px] text-sage">
+                <td className="border-b border-r border-line-soft bg-surface-3 px-2.5 py-[7px] text-center font-mono text-[9px] text-sage">
                   {row.n}
                 </td>
                 <Cell cell={row.region} />

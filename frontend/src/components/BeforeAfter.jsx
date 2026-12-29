@@ -12,7 +12,7 @@ function ReadingRail() {
       <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-evergreen">
         Reading
       </span>
-      <span className="relative h-px w-12 bg-[repeating-linear-gradient(90deg,#b9c9c1_0_6px,transparent_6px_11px)] sm:w-16 lg:h-0.5 lg:w-full">
+      <span className="dash-line-x relative h-px w-12 sm:w-16 lg:h-0.5 lg:w-full">
         <span className="absolute -right-0.5 -top-[4px] hidden border-y-[5px] border-l-[7px] border-y-transparent border-l-evergreen lg:block" />
       </span>
       <span className="whitespace-nowrap font-mono text-[9.5px] text-sage">11,200 rows</span>

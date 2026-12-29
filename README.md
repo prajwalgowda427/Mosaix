@@ -90,7 +90,7 @@ npm run dev        # http://localhost:5173
 ## Status
 
 - [x] Market research, product strategy, architecture, workflows, checklists
-- [x] Brand v2.0 "Evergreen" + landing page (React + Vite + Tailwind, `frontend/`)
+- [x] Brand v2.0 "Evergreen" + landing page (React + Vite + Tailwind, `frontend/`), light + dark mode
 - [ ] Epic 0 — Foundation (FastAPI microservices, MySQL schema, auth)
 - [ ] Epic 1 — Upload, ingest & parsing
 - [ ] Epic 2 — Profiling & data quality

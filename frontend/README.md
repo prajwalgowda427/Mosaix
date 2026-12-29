@@ -37,15 +37,26 @@ npm run preview  # preview the build
 - Tailwind CSS v4 (tokens in `src/styles/index.css`, mirrored from `brand/BRAND.md`)
 - Self-hosted fonts via Fontsource: Sora (display), DM Sans (body), IBM Plex Mono (numbers)
 
+## Dark mode
+
+- Toggle in the top bar (moon/sun icon); on narrow phones the same switch sits in the mobile menu.
+- Theme is saved in `localStorage` (`mosaix-theme` = `light` | `dark`); with nothing saved it follows
+  the OS `prefers-color-scheme` and reacts to live OS changes.
+- An inline script in `index.html` applies `.dark` to `<html>` before first paint (no light flash).
+- Colours come from CSS variables (`:root` light, `.dark` dark) mapped through Tailwind's
+  `@theme inline`, plus `@custom-variant dark` for the few explicit `dark:` overrides. The Rising
+  Bars logo swaps to the white-tile dark variant (`brand/logo-mark-dark.svg`).
+
 ## Structure
 
 ```
 src/
   App.jsx
   main.jsx
-  styles/index.css        # Evergreen theme tokens + dot layer + animations
+  hooks/useTheme.js       # .dark class + localStorage + OS preference sync
+  styles/index.css        # Evergreen light/dark tokens, @theme mapping, dot layer, animations
   components/
-    TopBar.jsx            # logo, pill nav, Open Mosaix, mobile menu
+    TopBar.jsx            # logo, pill nav, theme toggle, Open Mosaix, mobile menu
     Hero.jsx              # headline + drop-zone CTA (client-side preview only)
     BeforeAfter.jsx       # messy spreadsheet -> reading rail -> mosaic panel
     SpreadsheetSheet.jsx  # "before" spreadsheet grid

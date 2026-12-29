@@ -30,7 +30,7 @@ export default function Steps() {
         {steps.map((step, index) => (
           <li key={step.no} className="flex items-center gap-0 sm:flex-1 lg:flex-none">
             <div className="flex items-center gap-3 px-0 sm:px-3 lg:px-5">
-              <span className="grid size-[30px] shrink-0 place-items-center rounded-full border border-[#cfdad1] bg-white font-mono text-[11px] font-bold text-evergreen">
+              <span className="grid size-[30px] shrink-0 place-items-center rounded-full border border-line bg-surface font-mono text-[11px] font-bold text-evergreen">
                 {step.no}
               </span>
               <span>

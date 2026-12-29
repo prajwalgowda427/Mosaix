@@ -16,6 +16,20 @@
       content="Turn any spreadsheet into a clean, editable, shareable dashboard in 60 seconds."
     />
     <meta property="og:type" content="website" />
+    <!-- Apply saved / system theme before first paint to avoid a light flash in dark mode -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('mosaix-theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {
+          /* storage or matchMedia unavailable — stay light */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
